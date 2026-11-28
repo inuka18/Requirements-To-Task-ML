@@ -363,6 +363,13 @@
                         "T001"
                     ]
                 }
+            ],
+            "previously_ready_tasks": [
+                "T001"
+            ],
+            "newly_ready_tasks": [],
+            "currently_ready_tasks": [
+                "T001"
             ]
         }
     },

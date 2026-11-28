@@ -1,0 +1,146 @@
+{
+  "requirement": {
+    "requirement_id": "REQ-001",
+    "description": "Users should be able to reset their password through email verification.",
+    "priority": "High",
+    "acceptance_criteria": [
+      "The user receives a password reset email.",
+      "The reset link is verified before allowing a password change.",
+      "The user can create a new password."
+    ]
+  },
+  "nlp_analysis": {
+    "cleaned_text": "user able reset password email verification",
+    "verbs": [
+      "reset"
+    ],
+    "nouns": [
+      "user",
+      "password",
+      "email",
+      "verification"
+    ],
+    "sentences": [
+      "Users should be able to reset their password through email verification."
+    ]
+  },
+  "classification": {
+    "category": "authentication",
+    "scores": {
+      "authentication": 2,
+      "reporting": 0,
+      "integration": 0,
+      "crud": 0
+    }
+  },
+  "detected_category": "authentication",
+  "feature": "password email verification",
+  "tasks": [
+    {
+      "task_id": "REQ-001-T01",
+      "requirement_id": "REQ-001",
+      "task_name": "Design password email verification user interface",
+      "task_category": "UI/UX",
+      "resource_roles": [
+        "UI/UX Designer"
+      ],
+      "depends_on": [],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    },
+    {
+      "task_id": "REQ-001-T02",
+      "requirement_id": "REQ-001",
+      "task_name": "Design and update database structure for password email verification",
+      "task_category": "Database",
+      "resource_roles": [
+        "UI/UX Designer",
+        "Backend Developer"
+      ],
+      "depends_on": [],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    },
+    {
+      "task_id": "REQ-001-T03",
+      "requirement_id": "REQ-001",
+      "task_name": "Develop backend API for password email verification",
+      "task_category": "Backend",
+      "resource_roles": [
+        "Backend Developer"
+      ],
+      "depends_on": [
+        "REQ-001-T02"
+      ],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    },
+    {
+      "task_id": "REQ-001-T04",
+      "requirement_id": "REQ-001",
+      "task_name": "Implement password email verification business logic and validation",
+      "task_category": "Backend",
+      "resource_roles": [
+        "Backend Developer"
+      ],
+      "depends_on": [
+        "REQ-001-T03"
+      ],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    },
+    {
+      "task_id": "REQ-001-T05",
+      "requirement_id": "REQ-001",
+      "task_name": "Implement password email verification frontend functionality",
+      "task_category": "Frontend",
+      "resource_roles": [
+        "Frontend Developer"
+      ],
+      "depends_on": [
+        "REQ-001-T01",
+        "REQ-001-T03"
+      ],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    },
+    {
+      "task_id": "REQ-001-T06",
+      "requirement_id": "REQ-001",
+      "task_name": "Test password email verification functionality and acceptance criteria",
+      "task_category": "Testing",
+      "resource_roles": [
+        "QA Engineer"
+      ],
+      "depends_on": [
+        "REQ-001-T04",
+        "REQ-001-T05"
+      ],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    }
+  ],
+  "execution_order": [
+    "REQ-001-T01",
+    "REQ-001-T02",
+    "REQ-001-T03",
+    "REQ-001-T04",
+    "REQ-001-T05",
+    "REQ-001-T06"
+  ],
+  "parallel_generations": [
+    [
+      "REQ-001-T01",
+      "REQ-001-T02"
+    ],
+    [
+      "REQ-001-T03"
+    ],
+    [
+      "REQ-001-T04",
+      "REQ-001-T05"
+    ],
+    [
+      "REQ-001-T06"
+    ]
+  ],
+  "validation": {
+    "valid": true,
+    "errors": []
+  },
+  "approval_status": "PENDING_PM_REVIEW"
+}

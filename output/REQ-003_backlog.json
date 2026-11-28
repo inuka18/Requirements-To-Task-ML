@@ -1,0 +1,149 @@
+{
+  "requirement": {
+    "requirement_id": "REQ-003",
+    "description": "The system shall allow users to register using their name, email address and password. The system must validate the email address and store user details in the database.",
+    "priority": "High",
+    "acceptance_criteria": [
+      "Users can enter registration details.",
+      "The system validates email addresses.",
+      "User information is stored in the database."
+    ]
+  },
+  "nlp_analysis": {
+    "cleaned_text": "system shall allow user register email address password system validate email address store user detail database",
+    "verbs": [
+      "allow",
+      "register",
+      "use",
+      "validate"
+    ],
+    "nouns": [
+      "system",
+      "user",
+      "name",
+      "email",
+      "address",
+      "password",
+      "system",
+      "email",
+      "address",
+      "store",
+      "user",
+      "detail",
+      "database"
+    ],
+    "sentences": [
+      "The system shall allow users to register using their name, email address and password.",
+      "The system must validate the email address and store user details in the database."
+    ]
+  },
+  "classification": {
+    "category": "authentication",
+    "scores": {
+      "authentication": 2,
+      "reporting": 0,
+      "integration": 0,
+      "crud": 0
+    }
+  },
+  "detected_category": "authentication",
+  "feature": "system",
+  "tasks": [
+    {
+      "task_id": "T001",
+      "requirement_id": "REQ-003",
+      "task_name": "Create registration interface",
+      "description": "Develop the user registration form and input fields.",
+      "required_roles": [
+        "Frontend Developer"
+      ],
+      "priority": "Medium",
+      "status": "Pending Review",
+      "resource_roles": [
+        "UI/UX Designer"
+      ],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    },
+    {
+      "task_id": "T002",
+      "requirement_id": "REQ-003",
+      "task_name": "Implement registration API",
+      "description": "Develop the backend API to process registration requests.",
+      "required_roles": [
+        "Backend Developer"
+      ],
+      "priority": "Medium",
+      "status": "Pending Review",
+      "resource_roles": [
+        "Backend Developer"
+      ],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    },
+    {
+      "task_id": "T003",
+      "requirement_id": "REQ-003",
+      "task_name": "Store user information",
+      "description": "Save validated user information in the database.",
+      "required_roles": [
+        "Backend Developer"
+      ],
+      "priority": "Medium",
+      "status": "Pending Review",
+      "resource_roles": [
+        "Frontend Developer"
+      ],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    },
+    {
+      "task_id": "T004",
+      "requirement_id": "REQ-003",
+      "task_name": "Test registration workflow",
+      "description": "Test registration with valid and invalid user information.",
+      "required_roles": [
+        "QA Engineer"
+      ],
+      "priority": "Medium",
+      "status": "Pending Review",
+      "resource_roles": [
+        "QA Engineer"
+      ],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    },
+    {
+      "task_id": "T005",
+      "requirement_id": "REQ-003",
+      "task_name": "Implement input validation",
+      "description": "Validate user input against the requirement rules.",
+      "required_roles": [
+        "Frontend Developer"
+      ],
+      "priority": "Medium",
+      "status": "Pending Review",
+      "resource_roles": [
+        "Backend Developer"
+      ],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    }
+  ],
+  "execution_order": [
+    "T001",
+    "T002",
+    "T003",
+    "T004",
+    "T005"
+  ],
+  "parallel_generations": [
+    [
+      "T001",
+      "T002",
+      "T003",
+      "T004",
+      "T005"
+    ]
+  ],
+  "validation": {
+    "valid": true,
+    "errors": []
+  },
+  "approval_status": "PENDING_PM_REVIEW"
+}

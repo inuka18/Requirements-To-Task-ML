@@ -1,0 +1,161 @@
+{
+  "requirement": {
+    "requirement_id": "REQ-002",
+    "description": "The system shall allow new users to register using their name, email address and password. The system must validate the email address and store the user details in the database.",
+    "priority": "High",
+    "acceptance_criteria": [
+      "Users can enter their registration details.",
+      "The system validates email addresses.",
+      "The system checks whether the email already exists.",
+      "User details are saved in the database."
+    ]
+  },
+  "nlp_analysis": {
+    "cleaned_text": "system shall allow new user register email address password system validate email address store user detail database",
+    "verbs": [
+      "allow",
+      "register",
+      "use",
+      "validate",
+      "store"
+    ],
+    "nouns": [
+      "system",
+      "user",
+      "name",
+      "email",
+      "address",
+      "password",
+      "system",
+      "email",
+      "address",
+      "user",
+      "detail",
+      "database"
+    ],
+    "sentences": [
+      "The system shall allow new users to register using their name, email address and password.",
+      "The system must validate the email address and store the user details in the database."
+    ]
+  },
+  "classification": {
+    "category": "authentication",
+    "scores": {
+      "authentication": 2,
+      "reporting": 0,
+      "integration": 0,
+      "crud": 0
+    }
+  },
+  "detected_category": "authentication",
+  "feature": "address detail database",
+  "tasks": [
+    {
+      "task_id": "REQ-002-T01",
+      "requirement_id": "REQ-002",
+      "task_name": "Design address detail database user interface",
+      "task_category": "UI/UX",
+      "resource_roles": [
+        "UI/UX Designer"
+      ],
+      "depends_on": [],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    },
+    {
+      "task_id": "REQ-002-T02",
+      "requirement_id": "REQ-002",
+      "task_name": "Design and update database structure for address detail database",
+      "task_category": "Database",
+      "resource_roles": [
+        "UI/UX Designer",
+        "Backend Developer"
+      ],
+      "depends_on": [],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    },
+    {
+      "task_id": "REQ-002-T03",
+      "requirement_id": "REQ-002",
+      "task_name": "Develop backend API for address detail database",
+      "task_category": "Backend",
+      "resource_roles": [
+        "Backend Developer"
+      ],
+      "depends_on": [
+        "REQ-002-T02"
+      ],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    },
+    {
+      "task_id": "REQ-002-T04",
+      "requirement_id": "REQ-002",
+      "task_name": "Implement address detail database business logic and validation",
+      "task_category": "Backend",
+      "resource_roles": [
+        "Backend Developer"
+      ],
+      "depends_on": [
+        "REQ-002-T03"
+      ],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    },
+    {
+      "task_id": "REQ-002-T05",
+      "requirement_id": "REQ-002",
+      "task_name": "Implement address detail database frontend functionality",
+      "task_category": "Frontend",
+      "resource_roles": [
+        "Frontend Developer"
+      ],
+      "depends_on": [
+        "REQ-002-T01",
+        "REQ-002-T03"
+      ],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    },
+    {
+      "task_id": "REQ-002-T06",
+      "requirement_id": "REQ-002",
+      "task_name": "Test address detail database functionality and acceptance criteria",
+      "task_category": "Testing",
+      "resource_roles": [
+        "Database Developer",
+        "QA Engineer"
+      ],
+      "depends_on": [
+        "REQ-002-T04",
+        "REQ-002-T05"
+      ],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    }
+  ],
+  "execution_order": [
+    "REQ-002-T01",
+    "REQ-002-T02",
+    "REQ-002-T03",
+    "REQ-002-T04",
+    "REQ-002-T05",
+    "REQ-002-T06"
+  ],
+  "parallel_generations": [
+    [
+      "REQ-002-T01",
+      "REQ-002-T02"
+    ],
+    [
+      "REQ-002-T03"
+    ],
+    [
+      "REQ-002-T04",
+      "REQ-002-T05"
+    ],
+    [
+      "REQ-002-T06"
+    ]
+  ],
+  "validation": {
+    "valid": true,
+    "errors": []
+  },
+  "approval_status": "PENDING_PM_REVIEW"
+}

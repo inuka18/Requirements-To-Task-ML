@@ -1,0 +1,244 @@
+{
+  "requirement": {
+    "requirement_id": "REQ-004",
+    "description": "The system shall allow administrators to create employee accounts, validate employee information, assign roles and store employee details in the database.",
+    "priority": "High",
+    "acceptance_criteria": [
+      "Administrators can create employee accounts.",
+      "Employee information must be validated.",
+      "Administrators can assign roles.",
+      "Employee details must be stored in the database."
+    ]
+  },
+  "nlp_analysis": {
+    "sentences": [
+      "The system shall allow administrators to create employee accounts, validate employee information, assign roles and store employee details in the database.",
+      "Administrators can create employee accounts.",
+      "Employee information must be validated.",
+      "Administrators can assign roles.",
+      "Employee details must be stored in the database."
+    ],
+    "actions": [
+      {
+        "action": "allow",
+        "original_action": "allow",
+        "objects": [],
+        "sentence": "The system shall allow administrators to create employee accounts, validate employee information, assign roles and store employee details in the database."
+      },
+      {
+        "action": "validate",
+        "original_action": "validate",
+        "objects": [
+          "information",
+          "roles"
+        ],
+        "sentence": "The system shall allow administrators to create employee accounts, validate employee information, assign roles and store employee details in the database."
+      },
+      {
+        "action": "store",
+        "original_action": "store",
+        "objects": [
+          "details",
+          "in database"
+        ],
+        "sentence": "The system shall allow administrators to create employee accounts, validate employee information, assign roles and store employee details in the database."
+      },
+      {
+        "action": "create",
+        "original_action": "create",
+        "objects": [
+          "accounts"
+        ],
+        "sentence": "Administrators can create employee accounts."
+      },
+      {
+        "action": "validate",
+        "original_action": "validated",
+        "objects": [],
+        "sentence": "Employee information must be validated."
+      },
+      {
+        "action": "assign",
+        "original_action": "assign",
+        "objects": [
+          "roles"
+        ],
+        "sentence": "Administrators can assign roles."
+      },
+      {
+        "action": "store",
+        "original_action": "stored",
+        "objects": [
+          "in database"
+        ],
+        "sentence": "Employee details must be stored in the database."
+      }
+    ]
+  },
+  "classification": {
+    "category": "crud",
+    "scores": {
+      "authentication": 0,
+      "reporting": 0,
+      "integration": 0,
+      "crud": 1
+    }
+  },
+  "detected_category": "crud",
+  "tasks": [
+    {
+      "task_id": "T001",
+      "requirement_id": "REQ-004",
+      "task_name": "Implement information validation",
+      "description": "Implement the functionality to validate information.",
+      "required_roles": [
+        "Frontend Developer"
+      ],
+      "priority": "High",
+      "status": "Pending Review",
+      "source_sentence": "The system shall allow administrators to create employee accounts, validate employee information, assign roles and store employee details in the database.",
+      "resource_roles": [
+        "Frontend Developer"
+      ],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    },
+    {
+      "task_id": "T002",
+      "requirement_id": "REQ-004",
+      "task_name": "Implement roles validation",
+      "description": "Implement the functionality to validate roles.",
+      "required_roles": [
+        "Backend Developer"
+      ],
+      "priority": "High",
+      "status": "Pending Review",
+      "source_sentence": "The system shall allow administrators to create employee accounts, validate employee information, assign roles and store employee details in the database.",
+      "resource_roles": [
+        "Backend Developer"
+      ],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    },
+    {
+      "task_id": "T003",
+      "requirement_id": "REQ-004",
+      "task_name": "Implement details data storage",
+      "description": "Implement the functionality to store details.",
+      "required_roles": [
+        "Database Developer"
+      ],
+      "priority": "High",
+      "status": "Pending Review",
+      "source_sentence": "The system shall allow administrators to create employee accounts, validate employee information, assign roles and store employee details in the database.",
+      "resource_roles": [
+        "Database Developer"
+      ],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    },
+    {
+      "task_id": "T004",
+      "requirement_id": "REQ-004",
+      "task_name": "Implement in database data storage",
+      "description": "Implement the functionality to store in database.",
+      "required_roles": [
+        "Database Developer"
+      ],
+      "priority": "High",
+      "status": "Pending Review",
+      "source_sentence": "The system shall allow administrators to create employee accounts, validate employee information, assign roles and store employee details in the database.",
+      "resource_roles": [
+        "Database Developer"
+      ],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    },
+    {
+      "task_id": "T005",
+      "requirement_id": "REQ-004",
+      "task_name": "Develop accounts creation functionality",
+      "description": "Implement the functionality to create accounts.",
+      "required_roles": [
+        "Backend Developer"
+      ],
+      "priority": "High",
+      "status": "Pending Review",
+      "source_sentence": "Administrators can create employee accounts.",
+      "resource_roles": [
+        "Backend Developer"
+      ],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    },
+    {
+      "task_id": "T006",
+      "requirement_id": "REQ-004",
+      "task_name": "Implement required functionality validation",
+      "description": "Implement the functionality to validate required functionality.",
+      "required_roles": [
+        "Backend Developer"
+      ],
+      "priority": "High",
+      "status": "Pending Review",
+      "source_sentence": "Employee information must be validated.",
+      "resource_roles": [
+        "Backend Developer"
+      ],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    },
+    {
+      "task_id": "T007",
+      "requirement_id": "REQ-004",
+      "task_name": "Develop roles assignment functionality",
+      "description": "Implement the functionality to assign roles.",
+      "required_roles": [
+        "Backend Developer"
+      ],
+      "priority": "High",
+      "status": "Pending Review",
+      "source_sentence": "Administrators can assign roles.",
+      "resource_roles": [
+        "Backend Developer"
+      ],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    },
+    {
+      "task_id": "T008",
+      "requirement_id": "REQ-004",
+      "task_name": "Test requirement functionality",
+      "description": "Test the generated implementation against the requirement acceptance criteria.",
+      "required_roles": [
+        "QA Engineer"
+      ],
+      "priority": "High",
+      "status": "Pending Review",
+      "resource_roles": [
+        "QA Engineer"
+      ],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    }
+  ],
+  "execution_order": [
+    "T001",
+    "T002",
+    "T003",
+    "T004",
+    "T005",
+    "T006",
+    "T007",
+    "T008"
+  ],
+  "parallel_generations": [
+    [
+      "T001",
+      "T002",
+      "T003",
+      "T004",
+      "T005",
+      "T006",
+      "T007",
+      "T008"
+    ]
+  ],
+  "validation": {
+    "valid": true,
+    "errors": []
+  },
+  "approval_status": "PENDING_PM_REVIEW"
+}

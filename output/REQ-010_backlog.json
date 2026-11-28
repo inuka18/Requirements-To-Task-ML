@@ -1,0 +1,351 @@
+{
+    "requirement_id": "REQ-010",
+    "nlp_analysis": {
+        "sentences": [
+            "The system shall send a verification email to customers.",
+            "After receiving the verification email, customers must verify their email addresses using the verification link.."
+        ],
+        "noun_phrases": [
+            "The system",
+            "a verification email",
+            "customers",
+            "the verification email",
+            "customers",
+            "their email addresses",
+            "the verification link"
+        ],
+        "actions": [
+            {
+                "action": "send",
+                "original_action": "send",
+                "objects": [
+                    "a verification email"
+                ],
+                "is_passive": false,
+                "dependency": "ROOT",
+                "sentence": "The system shall send a verification email to customers."
+            },
+            {
+                "action": "verify",
+                "original_action": "verify",
+                "objects": [
+                    "their email addresses"
+                ],
+                "is_passive": false,
+                "dependency": "ROOT",
+                "sentence": "After receiving the verification email, customers must verify their email addresses using the verification link.."
+            }
+        ]
+    },
+    "parent_tasks": [
+        {
+            "task_id": "T001",
+            "requirement_id": "REQ-010",
+            "task_name": "Implement a verification email delivery functionality",
+            "description": "Implement the functionality to send a verification email.",
+            "required_roles": [
+                "Backend Developer"
+            ],
+            "priority": "Medium",
+            "source_sentence": "The system shall send a verification email to customers.",
+            "source_action": "send",
+            "is_passive": false,
+            "status": "Pending Review",
+            "role_recommendation": {
+                "recommended_roles": [
+                    "Backend Developer"
+                ],
+                "recommendation_method": "keyword_based",
+                "explanation": [
+                    {
+                        "role": "Backend Developer",
+                        "matched_keywords": [
+                            "verification",
+                            "send"
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "task_id": "T002",
+            "requirement_id": "REQ-010",
+            "task_name": "Implement email address verification functionality",
+            "description": "Implement the functionality to verify email address.",
+            "required_roles": [
+                "Backend Developer"
+            ],
+            "priority": "Medium",
+            "source_sentence": "After receiving the verification email, customers must verify their email addresses using the verification link..",
+            "source_action": "verify",
+            "is_passive": false,
+            "status": "Pending Review",
+            "role_recommendation": {
+                "recommended_roles": [
+                    "Backend Developer"
+                ],
+                "recommendation_method": "keyword_based",
+                "explanation": [
+                    {
+                        "role": "Backend Developer",
+                        "matched_keywords": [
+                            "verification",
+                            "email address verification"
+                        ]
+                    }
+                ]
+            }
+        }
+    ],
+    "subtasks": [
+        {
+            "task_id": "T001-S01",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-010",
+            "task_name": "Configure email delivery service",
+            "description": "Complete the activity: Configure email delivery service.",
+            "required_roles": [
+                "Backend Developer"
+            ],
+            "priority": "Medium",
+            "source_action": "send",
+            "source_sentence": "The system shall send a verification email to customers.",
+            "identified_context": "email",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [],
+            "status": "Pending Review"
+        },
+        {
+            "task_id": "T001-S02",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-010",
+            "task_name": "Implement a verification email sending functionality",
+            "description": "Complete the activity: Implement a verification email sending functionality.",
+            "required_roles": [
+                "Backend Developer"
+            ],
+            "priority": "Medium",
+            "source_action": "send",
+            "source_sentence": "The system shall send a verification email to customers.",
+            "identified_context": "email",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [
+                "T001-S01"
+            ],
+            "status": "Pending Review"
+        },
+        {
+            "task_id": "T001-S03",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-010",
+            "task_name": "Implement email delivery error handling",
+            "description": "Complete the activity: Implement email delivery error handling.",
+            "required_roles": [
+                "Backend Developer"
+            ],
+            "priority": "Medium",
+            "source_action": "send",
+            "source_sentence": "The system shall send a verification email to customers.",
+            "identified_context": "email",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [
+                "T001-S02"
+            ],
+            "status": "Pending Review"
+        },
+        {
+            "task_id": "T001-S04",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-010",
+            "task_name": "Test a verification email delivery functionality",
+            "description": "Complete the activity: Test a verification email delivery functionality.",
+            "required_roles": [
+                "QA Engineer"
+            ],
+            "priority": "Medium",
+            "source_action": "send",
+            "source_sentence": "The system shall send a verification email to customers.",
+            "identified_context": "email",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [
+                "T001-S03"
+            ],
+            "status": "Pending Review"
+        },
+        {
+            "task_id": "T002-S01",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-010",
+            "task_name": "Implement email address verification logic",
+            "description": "Complete the activity: Implement email address verification logic.",
+            "required_roles": [
+                "Backend Developer"
+            ],
+            "priority": "Medium",
+            "source_action": "verify",
+            "source_sentence": "After receiving the verification email, customers must verify their email addresses using the verification link..",
+            "identified_context": "email",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [
+                "T001-S02"
+            ],
+            "status": "Pending Review"
+        },
+        {
+            "task_id": "T002-S02",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-010",
+            "task_name": "Handle verification results",
+            "description": "Complete the activity: Handle verification results.",
+            "required_roles": [
+                "Backend Developer"
+            ],
+            "priority": "Medium",
+            "source_action": "verify",
+            "source_sentence": "After receiving the verification email, customers must verify their email addresses using the verification link..",
+            "identified_context": "email",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [
+                "T002-S01"
+            ],
+            "status": "Pending Review"
+        },
+        {
+            "task_id": "T002-S03",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-010",
+            "task_name": "Test email address verification functionality",
+            "description": "Complete the activity: Test email address verification functionality.",
+            "required_roles": [
+                "QA Engineer"
+            ],
+            "priority": "Medium",
+            "source_action": "verify",
+            "source_sentence": "After receiving the verification email, customers must verify their email addresses using the verification link..",
+            "identified_context": "email",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [
+                "T002-S02"
+            ],
+            "status": "Pending Review"
+        }
+    ],
+    "parent_dependencies": [
+        {
+            "predecessor": "T001",
+            "successor": "T002",
+            "dependency_type": "FS",
+            "confidence": 0.95,
+            "reason": "Explicit cross-sentence 'After' relationship"
+        }
+    ],
+    "within_parent_dependencies": [
+        {
+            "predecessor": "T001-S01",
+            "successor": "T001-S02",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-010"
+        },
+        {
+            "predecessor": "T001-S02",
+            "successor": "T001-S03",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-010"
+        },
+        {
+            "predecessor": "T001-S03",
+            "successor": "T001-S04",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-010"
+        },
+        {
+            "predecessor": "T002-S01",
+            "successor": "T002-S02",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-010"
+        },
+        {
+            "predecessor": "T002-S02",
+            "successor": "T002-S03",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-010"
+        }
+    ],
+    "dependencies": [
+        {
+            "predecessor": "T001-S01",
+            "successor": "T001-S02",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-010"
+        },
+        {
+            "predecessor": "T001-S02",
+            "successor": "T001-S03",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-010"
+        },
+        {
+            "predecessor": "T001-S03",
+            "successor": "T001-S04",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-010"
+        },
+        {
+            "predecessor": "T002-S01",
+            "successor": "T002-S02",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-010"
+        },
+        {
+            "predecessor": "T002-S02",
+            "successor": "T002-S03",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-010"
+        },
+        {
+            "predecessor": "T001-S02",
+            "successor": "T002-S01",
+            "dependency_type": "FS",
+            "confidence": 0.95,
+            "reason": "Cross-parent dependency propagated from parent task relationship",
+            "predecessor_parent_id": "T001",
+            "successor_parent_id": "T002",
+            "requirement_id": "REQ-010"
+        }
+    ],
+    "dependency_validation": {
+        "is_valid_dag": true,
+        "invalid_dependencies": [],
+        "circular_dependencies": []
+    }
+}

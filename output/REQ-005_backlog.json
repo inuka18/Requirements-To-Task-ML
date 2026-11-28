@@ -1,0 +1,106 @@
+{
+  "requirement": {
+    "requirement_id": "REQ-005",
+    "description": "The system shall allow administrators to create employee accounts and store employee details in the database.",
+    "priority": "High",
+    "acceptance_criteria": []
+  },
+  "nlp_analysis": {
+    "sentences": [
+      "The system shall allow administrators to create employee accounts and store employee details in the database."
+    ],
+    "actions": [
+      {
+        "action": "allow",
+        "original_action": "allow",
+        "objects": [],
+        "sentence": "The system shall allow administrators to create employee accounts and store employee details in the database."
+      },
+      {
+        "action": "store",
+        "original_action": "store",
+        "objects": [
+          "details",
+          "in database"
+        ],
+        "sentence": "The system shall allow administrators to create employee accounts and store employee details in the database."
+      }
+    ]
+  },
+  "classification": {
+    "category": "crud",
+    "scores": {
+      "authentication": 0,
+      "reporting": 0,
+      "integration": 0,
+      "crud": 1
+    }
+  },
+  "detected_category": "crud",
+  "tasks": [
+    {
+      "task_id": "T001",
+      "requirement_id": "REQ-005",
+      "task_name": "Implement details data storage",
+      "description": "Implement the functionality to store details.",
+      "required_roles": [
+        "Database Developer"
+      ],
+      "priority": "High",
+      "status": "Pending Review",
+      "source_sentence": "The system shall allow administrators to create employee accounts and store employee details in the database.",
+      "resource_roles": [
+        "Database Developer"
+      ],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    },
+    {
+      "task_id": "T002",
+      "requirement_id": "REQ-005",
+      "task_name": "Implement in database data storage",
+      "description": "Implement the functionality to store in database.",
+      "required_roles": [
+        "Database Developer"
+      ],
+      "priority": "High",
+      "status": "Pending Review",
+      "source_sentence": "The system shall allow administrators to create employee accounts and store employee details in the database.",
+      "resource_roles": [
+        "Database Developer"
+      ],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    },
+    {
+      "task_id": "T003",
+      "requirement_id": "REQ-005",
+      "task_name": "Test requirement functionality",
+      "description": "Test the generated implementation against the requirement acceptance criteria.",
+      "required_roles": [
+        "QA Engineer"
+      ],
+      "priority": "High",
+      "status": "Pending Review",
+      "resource_roles": [
+        "QA Engineer"
+      ],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    }
+  ],
+  "execution_order": [
+    "T001",
+    "T002",
+    "T003"
+  ],
+  "parallel_generations": [
+    [
+      "T001",
+      "T002",
+      "T003"
+    ]
+  ],
+  "validation": {
+    "valid": true,
+    "errors": []
+  },
+  "approval_status": "PENDING_PM_REVIEW"
+}

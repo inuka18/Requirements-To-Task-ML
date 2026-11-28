@@ -1,0 +1,61 @@
+{
+  "requirement": {
+    "requirement_id": "REQ-007",
+    "description": "The system shall allow customers to make payments and store transaction details.",
+    "priority": "High",
+    "acceptance_criteria": []
+  },
+  "nlp_analysis": {
+    "sentences": [
+      "The system shall allow customers to make payments and store transaction details."
+    ],
+    "actions": [
+      {
+        "action": "allow",
+        "original_action": "allow",
+        "objects": [],
+        "sentence": "The system shall allow customers to make payments and store transaction details."
+      }
+    ]
+  },
+  "classification": {
+    "category": "generic",
+    "scores": {
+      "authentication": 0,
+      "reporting": 0,
+      "integration": 0,
+      "crud": 0
+    }
+  },
+  "detected_category": "generic",
+  "tasks": [
+    {
+      "task_id": "T001",
+      "requirement_id": "REQ-007",
+      "task_name": "Analyze and decompose requirement",
+      "description": "Review the requirement and identify implementation activities.",
+      "required_roles": [
+        "Business Analyst"
+      ],
+      "priority": "High",
+      "status": "Pending Review",
+      "resource_roles": [
+        "Business Analyst"
+      ],
+      "role_recommendation_method": "keyword_rules_plus_task_template"
+    }
+  ],
+  "execution_order": [
+    "T001"
+  ],
+  "parallel_generations": [
+    [
+      "T001"
+    ]
+  ],
+  "validation": {
+    "valid": true,
+    "errors": []
+  },
+  "approval_status": "PENDING_PM_REVIEW"
+}

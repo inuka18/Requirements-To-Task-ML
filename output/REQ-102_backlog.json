@@ -1,0 +1,463 @@
+{
+    "requirement_id": "REQ-102",
+    "requirement_classification": {
+        "category": "functional",
+        "scores": {
+            "security": 0,
+            "performance": 0,
+            "availability": 0,
+            "usability": 0,
+            "integration": 0,
+            "data": 0,
+            "functional": 2
+        },
+        "matched_categories": [
+            "functional"
+        ],
+        "subcategory": "reporting"
+    },
+    "nlp_analysis": {
+        "sentences": [
+            "The system shall generate monthly sales reports and display report results.."
+        ],
+        "noun_phrases": [
+            "The system",
+            "monthly sales reports",
+            "display report results"
+        ],
+        "actions": [
+            {
+                "action": "generate",
+                "original_action": "generate",
+                "objects": [
+                    "monthly sales reports"
+                ],
+                "is_passive": false,
+                "dependency": "ROOT",
+                "sentence": "The system shall generate monthly sales reports and display report results.."
+            },
+            {
+                "action": "display",
+                "original_action": "display",
+                "objects": [
+                    "report results"
+                ],
+                "is_passive": false,
+                "dependency": "compound",
+                "sentence": "The system shall generate monthly sales reports and display report results.."
+            }
+        ]
+    },
+    "parent_tasks": [
+        {
+            "task_id": "T001",
+            "requirement_id": "REQ-102",
+            "task_name": "Develop monthly sales reports generation functionality",
+            "description": "Implement the functionality to generate monthly sales reports.",
+            "required_roles": [
+                "Backend Developer"
+            ],
+            "priority": "Medium",
+            "source_sentence": "The system shall generate monthly sales reports and display report results..",
+            "source_action": "generate",
+            "is_passive": false,
+            "status": "Pending Review",
+            "role_recommendation": {
+                "recommended_roles": [
+                    "Backend Developer"
+                ],
+                "recommendation_method": "default_fallback",
+                "explanation": "No matching role keywords found. Manual review recommended."
+            }
+        },
+        {
+            "task_id": "T002",
+            "requirement_id": "REQ-102",
+            "task_name": "Develop report results display functionality",
+            "description": "Implement the functionality to display report results.",
+            "required_roles": [
+                "Frontend Developer"
+            ],
+            "priority": "Medium",
+            "source_sentence": "The system shall generate monthly sales reports and display report results..",
+            "source_action": "display",
+            "is_passive": false,
+            "status": "Pending Review",
+            "role_recommendation": {
+                "recommended_roles": [
+                    "Frontend Developer"
+                ],
+                "recommendation_method": "keyword_based",
+                "explanation": [
+                    {
+                        "role": "Frontend Developer",
+                        "matched_keywords": [
+                            "display"
+                        ]
+                    }
+                ]
+            }
+        }
+    ],
+    "subtasks": [
+        {
+            "task_id": "T001-S01",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-102",
+            "task_name": "Implement monthly sales reports generation logic",
+            "description": "Complete the activity: Implement monthly sales reports generation logic.",
+            "required_roles": [
+                "Backend Developer"
+            ],
+            "priority": "Medium",
+            "source_action": "generate",
+            "source_sentence": "The system shall generate monthly sales reports and display report results..",
+            "identified_context": "document",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [],
+            "status": "Pending Review"
+        },
+        {
+            "task_id": "T001-S02",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-102",
+            "task_name": "Prepare monthly sales reports output",
+            "description": "Complete the activity: Prepare monthly sales reports output.",
+            "required_roles": [
+                "Backend Developer"
+            ],
+            "priority": "Medium",
+            "source_action": "generate",
+            "source_sentence": "The system shall generate monthly sales reports and display report results..",
+            "identified_context": "document",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [
+                "T001-S01"
+            ],
+            "status": "Pending Review"
+        },
+        {
+            "task_id": "T001-S03",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-102",
+            "task_name": "Test monthly sales reports generation functionality",
+            "description": "Complete the activity: Test monthly sales reports generation functionality.",
+            "required_roles": [
+                "QA Engineer"
+            ],
+            "priority": "Medium",
+            "source_action": "generate",
+            "source_sentence": "The system shall generate monthly sales reports and display report results..",
+            "identified_context": "document",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [
+                "T001-S02"
+            ],
+            "status": "Pending Review"
+        },
+        {
+            "task_id": "T002-S01",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-102",
+            "task_name": "Retrieve report results data",
+            "description": "Complete the activity: Retrieve report results data.",
+            "required_roles": [
+                "Backend Developer"
+            ],
+            "priority": "Medium",
+            "source_action": "display",
+            "source_sentence": "The system shall generate monthly sales reports and display report results..",
+            "identified_context": "document",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [
+                "T001-S02"
+            ],
+            "status": "Pending Review"
+        },
+        {
+            "task_id": "T002-S02",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-102",
+            "task_name": "Design report results display layout",
+            "description": "Complete the activity: Design report results display layout.",
+            "required_roles": [
+                "UI/UX Designer"
+            ],
+            "priority": "Medium",
+            "source_action": "display",
+            "source_sentence": "The system shall generate monthly sales reports and display report results..",
+            "identified_context": "document",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [
+                "T002-S01"
+            ],
+            "status": "Pending Review"
+        },
+        {
+            "task_id": "T002-S03",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-102",
+            "task_name": "Implement report results display interface",
+            "description": "Complete the activity: Implement report results display interface.",
+            "required_roles": [
+                "Frontend Developer"
+            ],
+            "priority": "Medium",
+            "source_action": "display",
+            "source_sentence": "The system shall generate monthly sales reports and display report results..",
+            "identified_context": "document",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [
+                "T002-S02"
+            ],
+            "status": "Pending Review"
+        },
+        {
+            "task_id": "T002-S04",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-102",
+            "task_name": "Test report results display functionality",
+            "description": "Complete the activity: Test report results display functionality.",
+            "required_roles": [
+                "QA Engineer"
+            ],
+            "priority": "Medium",
+            "source_action": "display",
+            "source_sentence": "The system shall generate monthly sales reports and display report results..",
+            "identified_context": "document",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [
+                "T002-S03"
+            ],
+            "status": "Pending Review"
+        }
+    ],
+    "parent_dependencies": [
+        {
+            "predecessor": "T001",
+            "successor": "T002",
+            "dependency_type": "FS",
+            "confidence": 0.88,
+            "reason": "A report or its results should be generated before they are displayed.",
+            "inference_method": "implicit_action_and_context",
+            "matched_contexts": [
+                "report"
+            ]
+        }
+    ],
+    "parent_execution_plan": {
+        "success": true,
+        "validation": {
+            "is_valid": true,
+            "error": null,
+            "circular_dependencies": []
+        },
+        "updated_subtasks": [
+            {
+                "task_id": "T001",
+                "requirement_id": "REQ-102",
+                "task_name": "Develop monthly sales reports generation functionality",
+                "description": "Implement the functionality to generate monthly sales reports.",
+                "required_roles": [
+                    "Backend Developer"
+                ],
+                "priority": "Medium",
+                "source_sentence": "The system shall generate monthly sales reports and display report results..",
+                "source_action": "generate",
+                "is_passive": false,
+                "status": "Pending Review",
+                "role_recommendation": {
+                    "recommended_roles": [
+                        "Backend Developer"
+                    ],
+                    "recommendation_method": "default_fallback",
+                    "explanation": "No matching role keywords found. Manual review recommended."
+                },
+                "depends_on": []
+            },
+            {
+                "task_id": "T002",
+                "requirement_id": "REQ-102",
+                "task_name": "Develop report results display functionality",
+                "description": "Implement the functionality to display report results.",
+                "required_roles": [
+                    "Frontend Developer"
+                ],
+                "priority": "Medium",
+                "source_sentence": "The system shall generate monthly sales reports and display report results..",
+                "source_action": "display",
+                "is_passive": false,
+                "status": "Pending Review",
+                "role_recommendation": {
+                    "recommended_roles": [
+                        "Frontend Developer"
+                    ],
+                    "recommendation_method": "keyword_based",
+                    "explanation": [
+                        {
+                            "role": "Frontend Developer",
+                            "matched_keywords": [
+                                "display"
+                            ]
+                        }
+                    ]
+                },
+                "depends_on": [
+                    "T001"
+                ]
+            }
+        ],
+        "initial_ready_tasks": [
+            "T001"
+        ],
+        "execution_order": [
+            "T001",
+            "T002"
+        ],
+        "sequential_dependencies": [
+            {
+                "predecessor": "T001",
+                "successor": "T002",
+                "dependency_type": "FS",
+                "confidence": 0.88,
+                "reason": "A report or its results should be generated before they are displayed.",
+                "inference_method": "implicit_action_and_context",
+                "matched_contexts": [
+                    "report"
+                ]
+            }
+        ],
+        "independent_task_pairs": [],
+        "execution_levels": {
+            "0": [
+                "T001"
+            ],
+            "1": [
+                "T002"
+            ]
+        },
+        "parallel_candidates": {},
+        "execution_status": {
+            "ready_tasks": [
+                "T001"
+            ],
+            "blocked_tasks": [
+                {
+                    "task_id": "T002",
+                    "blocked_by": [
+                        "T001"
+                    ]
+                }
+            ]
+        }
+    },
+    "within_parent_dependencies": [
+        {
+            "predecessor": "T001-S01",
+            "successor": "T001-S02",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-102"
+        },
+        {
+            "predecessor": "T001-S02",
+            "successor": "T001-S03",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-102"
+        },
+        {
+            "predecessor": "T002-S01",
+            "successor": "T002-S02",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-102"
+        },
+        {
+            "predecessor": "T002-S02",
+            "successor": "T002-S03",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-102"
+        },
+        {
+            "predecessor": "T002-S03",
+            "successor": "T002-S04",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-102"
+        }
+    ],
+    "dependencies": [
+        {
+            "predecessor": "T001-S01",
+            "successor": "T001-S02",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-102"
+        },
+        {
+            "predecessor": "T001-S02",
+            "successor": "T001-S03",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-102"
+        },
+        {
+            "predecessor": "T002-S01",
+            "successor": "T002-S02",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-102"
+        },
+        {
+            "predecessor": "T002-S02",
+            "successor": "T002-S03",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-102"
+        },
+        {
+            "predecessor": "T002-S03",
+            "successor": "T002-S04",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-102"
+        },
+        {
+            "predecessor": "T001-S02",
+            "successor": "T002-S01",
+            "dependency_type": "FS",
+            "confidence": 0.88,
+            "reason": "Cross-parent dependency propagated from parent task relationship",
+            "predecessor_parent_id": "T001",
+            "successor_parent_id": "T002",
+            "requirement_id": "REQ-102"
+        }
+    ],
+    "dependency_validation": {
+        "is_valid_dag": true,
+        "invalid_dependencies": [],
+        "circular_dependencies": []
+    }
+}

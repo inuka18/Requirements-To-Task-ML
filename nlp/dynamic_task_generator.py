@@ -1,0 +1,498 @@
+
+import re
+
+from nlp.context_analyzer import analyze_requirement_context
+from nlp.acceptance_criteria_mapper import map_acceptance_criteria
+from nlp.acceptance_criteria_decomposer import (
+    decompose_acceptance_criteria
+)
+from nlp.acceptance_criteria_coverage import (
+    analyze_acceptance_criteria_coverage
+)
+# ---------------------------------------------------------
+# 1. ROLE RECOMMENDATION
+# ---------------------------------------------------------
+
+CONTEXT_ROLE_MAP = {
+    "authentication": ["Backend Developer", "QA Engineer"],
+    "user_management": ["Backend Developer", "Frontend Developer"],
+    "image_management": ["Backend Developer", "Frontend Developer", "QA Engineer"],
+    "document_management": ["Backend Developer", "Frontend Developer", "QA Engineer"],
+    "reporting": ["Backend Developer", "Frontend Developer", "QA Engineer"],
+    "payment": ["Backend Developer", "QA Engineer"],
+    "notification": ["Backend Developer", "QA Engineer"],
+    "data_management": ["Backend Developer", "Database Developer"],
+    "leave_management": ["Backend Developer", "Frontend Developer", "QA Engineer"],
+    "integration": ["Backend Developer", "DevOps Engineer", "QA Engineer"],
+    "general": ["Software Developer", "QA Engineer"]
+}
+
+ACTION_ROLE_MAP = {
+    "create": ["Backend Developer"],
+    "register": ["Backend Developer"],
+    "upload": ["Backend Developer", "Frontend Developer"],
+    "download": ["Backend Developer", "Frontend Developer"],
+    "update": ["Backend Developer", "Frontend Developer"],
+    "delete": ["Backend Developer"],
+    "retrieve": ["Backend Developer", "Database Developer"],
+    "store": ["Backend Developer", "Database Developer"],
+    "save": ["Backend Developer", "Database Developer"],
+    "send": ["Backend Developer"],
+    "generate": ["Backend Developer"],
+    "display": ["Frontend Developer"],
+    "show": ["Frontend Developer"],
+    "verify": ["Backend Developer", "QA Engineer"],
+    "validate": ["Backend Developer", "QA Engineer"],
+    "approve": ["Backend Developer", "Frontend Developer"],
+    "reject": ["Backend Developer", "Frontend Developer"],
+    "assign": ["Backend Developer"],
+    "search": ["Backend Developer", "Frontend Developer"],
+    "filter": ["Backend Developer", "Frontend Developer"],
+    "export": ["Backend Developer"],
+    "import": ["Backend Developer", "Database Developer"],
+    "process": ["Backend Developer", "QA Engineer"]
+}
+
+
+# ---------------------------------------------------------
+# 2. ACTION LIFECYCLE STAGES
+# ---------------------------------------------------------
+
+ACTION_STAGES = {
+    "create": [
+        "Define required fields and validation rules",
+        "Implement the creation operation",
+        "Persist the created information",
+        "Verify successful creation"
+    ],
+
+    "register": [
+        "Define registration information and rules",
+        "Implement the registration operation",
+        "Save the registered information",
+        "Verify the registration workflow"
+    ],
+
+    "upload": [
+        "Define accepted file types and upload constraints",
+        "Implement the upload interface and operation",
+        "Validate and store the uploaded file",
+        "Verify successful file access"
+    ],
+
+    "download": [
+        "Identify the information or file to download",
+        "Implement the download operation",
+        "Validate download permissions",
+        "Verify the downloaded output"
+    ],
+
+    "update": [
+        "Identify fields that can be updated",
+        "Implement the update operation",
+        "Validate and save the updated information",
+        "Verify the updated information"
+    ],
+
+    "delete": [
+        "Define deletion rules and permissions",
+        "Implement the deletion operation",
+        "Handle related data safely",
+        "Verify the deletion result"
+    ],
+
+    "retrieve": [
+        "Identify the required data and retrieval conditions",
+        "Implement the data retrieval operation",
+        "Handle missing or unavailable data",
+        "Verify the retrieved result"
+    ],
+
+    "store": [
+        "Define the data structure and storage rules",
+        "Implement data persistence",
+        "Handle storage errors",
+        "Verify stored information"
+    ],
+
+    "save": [
+        "Define the information to be saved",
+        "Implement the save operation",
+        "Handle save failures",
+        "Verify successful saving"
+    ],
+
+    "send": [
+        "Identify the recipient and message content",
+        "Configure the communication mechanism",
+        "Implement the sending operation",
+        "Verify successful delivery handling"
+    ],
+
+    "generate": [
+        "Identify the required output and input data",
+        "Implement the generation logic",
+        "Format the generated output",
+        "Verify output correctness"
+    ],
+
+    "display": [
+        "Identify the information to display",
+        "Implement the presentation interface",
+        "Handle empty and unavailable data",
+        "Verify the displayed information"
+    ],
+
+    "show": [
+        "Identify the information to present",
+        "Implement the presentation interface",
+        "Verify the displayed result"
+    ],
+
+    "verify": [
+        "Define verification conditions",
+        "Implement the verification logic",
+        "Handle successful and unsuccessful results",
+        "Test the verification process"
+    ],
+
+    "validate": [
+        "Define validation rules",
+        "Implement validation checks",
+        "Handle invalid input",
+        "Test validation outcomes"
+    ],
+
+    "approve": [
+        "Define approval conditions and permissions",
+        "Implement the approval workflow",
+        "Record the approval decision",
+        "Verify the approval result"
+    ],
+
+    "reject": [
+        "Define rejection conditions and permissions",
+        "Implement the rejection workflow",
+        "Record the rejection decision",
+        "Verify the rejection result"
+    ],
+
+    "assign": [
+        "Identify assignment rules and eligible targets",
+        "Implement the assignment operation",
+        "Save the assignment",
+        "Verify the assigned relationship"
+    ],
+
+    "search": [
+        "Identify searchable fields and conditions",
+        "Implement the search operation",
+        "Handle empty search results",
+        "Verify search accuracy"
+    ],
+
+    "filter": [
+        "Identify filtering fields and conditions",
+        "Implement filtering logic",
+        "Handle empty filtered results",
+        "Verify filtering accuracy"
+    ],
+
+    "export": [
+        "Define export format and required data",
+        "Implement the export operation",
+        "Validate the exported file",
+        "Verify export results"
+    ],
+
+    "import": [
+        "Define accepted import formats",
+        "Implement the import operation",
+        "Validate imported information",
+        "Verify imported records"
+    ],
+
+    "process": [
+        "Identify processing rules and input data",
+        "Implement the processing operation",
+        "Handle processing errors and exceptions",
+        "Verify processing results"
+    ]
+}
+
+
+# ---------------------------------------------------------
+# 3. TEXT HELPERS
+# ---------------------------------------------------------
+
+def clean_text(text):
+    """Remove unnecessary whitespace and punctuation."""
+
+    if not isinstance(text, str):
+        return ""
+
+    return re.sub(r"\s+", " ", text).strip().rstrip(".")
+
+
+def format_object(objects):
+    """Convert extracted objects into readable text."""
+
+    if not objects:
+        return "the required information"
+
+    if isinstance(objects, str):
+        return clean_text(objects)
+
+    return ", ".join(
+        clean_text(str(item)) for item in objects if item
+    )
+
+
+def get_available_roles(project_config):
+    """Read available project roles when configuration is supplied."""
+
+    if not isinstance(project_config, dict):
+        return None
+
+    roles = project_config.get("roles")
+
+    if isinstance(roles, list) and roles:
+        return roles
+
+    return None
+
+
+def recommend_roles(action, context, project_config=None):
+    """Recommend roles using action and business context."""
+
+    action_roles = ACTION_ROLE_MAP.get(action, [])
+    context_roles = CONTEXT_ROLE_MAP.get(context, [])
+
+    combined = list(dict.fromkeys(action_roles + context_roles))
+
+    if not combined:
+        combined = CONTEXT_ROLE_MAP["general"].copy()
+
+    available_roles = get_available_roles(project_config)
+
+    if available_roles is not None:
+        available_normalized = {
+            str(role).lower(): role for role in available_roles
+        }
+
+        matched = [
+            available_normalized[role.lower()]
+            for role in combined
+            if role.lower() in available_normalized
+        ]
+
+        return matched or available_roles[:2]
+
+    return combined
+
+
+# ---------------------------------------------------------
+# 4. ACCEPTANCE CRITERIA MAPPING
+# ---------------------------------------------------------
+
+def match_acceptance_criteria(action, objects, criteria):
+    """
+    Find acceptance criteria related to the action or its objects.
+
+    This is a keyword-based matching method. It does not claim
+    semantic understanding of every criterion.
+    """
+
+    matched = []
+
+    action_words = set(re.findall(r"[a-z]+", action.lower()))
+
+    object_words = set(
+        re.findall(r"[a-z]+", format_object(objects).lower())
+    )
+
+    for criterion in criteria:
+
+        if not isinstance(criterion, str):
+            continue
+
+        criterion_words = set(
+            re.findall(r"[a-z]+", criterion.lower())
+        )
+
+        if (
+            action_words.intersection(criterion_words)
+            or object_words.intersection(criterion_words)
+        ):
+            matched.append(clean_text(criterion))
+
+    return matched
+
+
+# ---------------------------------------------------------
+# 5. DYNAMIC SUBTASK GENERATION
+# ---------------------------------------------------------
+
+def generate_subtasks(action, objects, parent_id, criteria):
+    """
+    Generate subtasks based on the extracted action and object.
+
+    Uses action lifecycle stages as a fallback strategy.
+    """
+
+    stages = ACTION_STAGES.get(
+        action,
+        [
+            f"Identify the requirements for {action}",
+            f"Implement the {action} operation",
+            f"Handle errors and exceptional conditions for {action}",
+            f"Verify the {action} operation"
+        ]
+    )
+
+    target = format_object(objects)
+
+    subtasks = []
+
+    for index, stage in enumerate(stages, start=1):
+
+        subtask_id = f"{parent_id}-S{index:02d}"
+
+        subtasks.append({
+            "subtask_id": subtask_id,
+            "subtask_name": f"{stage} for {target}",
+            "description": (
+                f"{stage} related to {target}."
+            ),
+            "sequence": index,
+            "depends_on": (
+                [f"{parent_id}-S{index - 1:02d}"]
+                if index > 1 else []
+            ),
+            "acceptance_criteria": (
+                criteria if index == len(stages) else []
+            )
+        })
+
+    return subtasks
+
+
+# ---------------------------------------------------------
+# 6. DYNAMIC PARENT TASK GENERATION
+# ---------------------------------------------------------
+
+def generate_dynamic_tasks(requirement, project_config=None):
+    """
+    Generate Agile parent tasks and subtasks from a requirement.
+
+    Uses the existing V1-V9 analysis. Existing modules remain
+    unchanged.
+    """
+
+    analysis = analyze_requirement_context(requirement)
+
+    requirement_id = requirement.get(
+        "requirement_id",
+        "REQ-UNKNOWN"
+    )
+
+    description = clean_text(
+        requirement.get("description", "")
+    )
+
+    acceptance_criteria = requirement.get(
+        "acceptance_criteria",
+        []
+    )
+
+    if not isinstance(acceptance_criteria, list):
+        acceptance_criteria = []
+
+    context_result = analysis["context_analysis"]
+
+    primary_context = context_result["primary_context"]
+
+    actions = analysis["action_analysis"]
+
+    generated_tasks = []
+
+    for index, action_info in enumerate(actions, start=1):
+
+        action = action_info["action"]
+
+        objects = action_info.get("objects", [])
+
+        target = format_object(objects)
+
+        parent_id = f"{requirement_id}-T{index:03d}"
+
+        task_name = (
+            f"{action.capitalize()} {target}"
+        )
+
+        matched_criteria = match_acceptance_criteria(
+            action,
+            objects,
+            acceptance_criteria
+        )
+
+        roles = recommend_roles(
+            action,
+            primary_context,
+            project_config
+        )
+
+        subtasks = generate_subtasks(
+            action,
+            objects,
+            parent_id,
+            matched_criteria
+        )
+
+        generated_tasks.append({
+            "task_id": parent_id,
+            "requirement_id": requirement_id,
+            "task_name": task_name,
+            "description": (
+                f"Implement the requirement to {action} {target}."
+            ),
+            "source_action": action,
+            "objects": objects,
+            "business_context": primary_context,
+            "all_contexts": context_result["all_contexts"],
+            "required_roles": roles,
+            "priority": requirement.get("priority", "Medium"),
+            "status": "To Do",
+            "acceptance_criteria": matched_criteria,
+            "subtasks": subtasks
+        })
+
+    criteria_mapping = map_acceptance_criteria(
+        requirement_id,
+        generated_tasks,
+        acceptance_criteria
+    )
+    v12_result = decompose_acceptance_criteria(
+        requirement_id,
+        generated_tasks,
+        acceptance_criteria
+    )
+    v13_result = analyze_acceptance_criteria_coverage(
+        requirement_id,
+        generated_tasks,
+        acceptance_criteria
+    )
+
+    return {
+        "requirement_id": requirement_id,
+        "requirement_description": description,
+        "classification": analysis["classification"],
+        "context_analysis": context_result,
+        "generated_task_count": len(generated_tasks),
+        "generated_tasks": generated_tasks,
+        "acceptance_criteria_traceability": criteria_mapping,
+        "acceptance_criteria_decomposition": v12_result,
+        "acceptance_criteria_coverage_analysis": v13_result,
+        "generation_method": "hybrid_rule_based_dynamic_generation",
+        "analysis_status": "completed" if generated_tasks else "needs_review"
+    }

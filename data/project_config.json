@@ -1,36 +1,29 @@
 
 {
   "project_id": "PROJECT-001",
-  "project_name": "Employee Management System",
-  "project_type": "Web Application",
-  "methodology": "Agile Scrum",
-
+  "project_name": "InSpiD Tech",
+  "project_type": "Software Development",
+  "methodology": "Scrum",
   "technology_stack": [
     "React",
-    "Node.js",
+    "Python",
     "MongoDB"
   ],
-
-  "available_roles": [
-    "Business Analyst",
+  "roles": [
     "Backend Developer",
     "Frontend Developer",
     "Database Developer",
-    "UI/UX Designer",
     "QA Engineer",
-    "DevOps Engineer"
+    "DevOps Engineer",
+    "UI/UX Designer"
   ],
-
-  "working_calendar": {
-    "working_days": [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday"
-    ],
-    "working_hours_per_day": 8
-  },
-
+  "working_days": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday"
+  ],
+  "working_hours_per_day": 8,
   "sprint_duration_days": 10
 }

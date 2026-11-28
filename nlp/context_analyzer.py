@@ -16,9 +16,9 @@ CONTEXT_KEYWORDS = {
         "authentication", "account access"
     ],
 
-    "user_management": [
-        "user", "customer", "employee", "administrator",
-        "manager", "account", "profile"
+   "user_management": [
+    "user", "customer", "employee", "administrator",
+    "manager", "account", "role"
     ],
 
     "image_management": [
@@ -61,6 +61,23 @@ CONTEXT_KEYWORDS = {
         "api", "third party", "integration",
         "external service", "payment gateway"
     ]
+}
+
+# ---------------------------------------------------------
+# CONTEXT WEIGHTS
+# ---------------------------------------------------------
+
+CONTEXT_WEIGHTS = {
+    "authentication": 3,
+    "user_management": 1,
+    "image_management": 3,
+    "document_management": 3,
+    "reporting": 3,
+    "payment": 4,
+    "notification": 3,
+    "data_management": 1,
+    "leave_management": 4,
+    "integration": 4
 }
 
 
@@ -119,10 +136,11 @@ def normalize_text(text):
 
 def identify_context(text):
     """
-    Identify possible business contexts.
+    Identify possible business contexts using weighted
+    keyword matching.
 
-    Returns all matching contexts instead of
-    forcing one context for every requirement.
+    Specific business terms receive higher weights than
+    general terms such as customer, user, and account.
     """
 
     normalized = normalize_text(text)
@@ -137,12 +155,25 @@ def identify_context(text):
         for keyword in keywords:
 
             keyword_normalized = normalize_text(keyword)
+            words = keyword_normalized.split()
 
-            pattern = r"\b" + re.escape(keyword_normalized) + r"\b"
+            if not words:
+                continue
+
+            pattern = (
+                r"\b"
+                + r"\s+".join(
+                    re.escape(word) for word in words[:-1]
+                )
+                + (r"\s+" if len(words) > 1 else "")
+                + re.escape(words[-1])
+                + r"s?\b"
+            )
 
             if re.search(pattern, normalized):
 
-                score += 1
+                score += CONTEXT_WEIGHTS.get(context, 1)
+
                 matched_keywords.append(keyword)
 
         if score > 0:

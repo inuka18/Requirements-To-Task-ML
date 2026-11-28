@@ -48,6 +48,56 @@ def extract_objects(token, noun_chunks):
 
     return list(dict.fromkeys(objects))
 
+
+def extract_nested_objects(token, noun_chunks):
+    """
+    Recover objects attached to a nested verb.
+
+    Example:
+    upload profile pictures
+
+    spaCy may parse:
+    upload -> profile -> pictures
+
+    Expected object:
+    profile pictures
+    """
+
+    objects = []
+
+    for child in token.children:
+
+        # Check nested verb structures
+        if child.dep_ in ("xcomp", "ccomp"):
+
+            # Avoid treating another supported action as an object modifier
+            if child.lemma_.lower() in ACTION_VERBS:
+                continue
+
+            for grandchild in child.children:
+
+                if grandchild.dep_ in (
+                    "dobj",
+                    "obj",
+                    "attr",
+                    "oprd"
+                ):
+                    phrase = get_noun_phrase(
+                        grandchild,
+                        noun_chunks
+                    )
+
+                    # Include the nested word when spaCy
+                    # incorrectly classifies it as a verb.
+                    combined_phrase = (
+                        child.text + " " + phrase
+                    ).strip()
+
+                    objects.append(combined_phrase)
+
+    return list(dict.fromkeys(objects))
+
+
 def extract_shared_objects(token, noun_chunks):
     """
     If a coordinated action has no object, look for an object
@@ -194,8 +244,15 @@ def analyze_requirement(text):
                 noun_chunks
             )
 
-        # If the action has no object, try to inherit
-        # the object from a coordinated action.
+        # If the action has no direct object,
+        # check nested objects first.
+        if not objects:
+            objects = extract_nested_objects(
+                token,
+                noun_chunks
+            )
+
+        # If still empty, inherit from a coordinated action.
         if not objects:
             objects = extract_shared_objects(
                 token,

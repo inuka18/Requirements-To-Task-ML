@@ -42,6 +42,41 @@
       "skills": ["wireframe", "prototype", "user experience"]
     }
   ],
+  "action_roles": {
+    "create": ["Backend Developer"],
+    "update": ["Backend Developer"],
+    "delete": ["Backend Developer"],
+    "retrieve": ["Backend Developer", "Database Developer"],
+    "display": ["Frontend Developer"],
+    "validate": ["QA Engineer"],
+    "send": ["Backend Developer"],
+    "generate": ["Backend Developer"],
+    "upload": ["Backend Developer"],
+    "store": ["Database Developer"],
+    "assign": ["Backend Developer"]
+  },
+  "subtask_role_rules": [
+    {
+      "keywords": ["implement", "creation", "create", "api", "business logic"],
+      "roles": ["Backend Developer"]
+    },
+    {
+      "keywords": ["validate", "testing", "test", "verify", "quality"],
+      "roles": ["QA Engineer"]
+    },
+    {
+      "keywords": ["save", "store", "persist", "database", "record"],
+      "roles": ["Database Developer"]
+    },
+    {
+      "keywords": ["display", "interface", "page", "screen", "dashboard"],
+      "roles": ["Frontend Developer"]
+    },
+    {
+      "keywords": ["design", "wireframe", "prototype", "user experience"],
+      "roles": ["UI/UX Designer"]
+    }
+  ],
   "dependency_rules": [
     {
       "before": "create",

@@ -54,6 +54,36 @@
       ]
     }
   ],
+  "action_roles": {
+    "create": ["Healthcare Backend Developer"],
+    "update": ["Healthcare Backend Developer"],
+    "retrieve": [
+      "Healthcare Backend Developer",
+      "Database Developer"
+    ],
+    "display": ["Healthcare UI Developer"],
+    "validate": ["Healthcare QA Engineer"],
+    "assign": ["Healthcare Backend Developer"],
+    "send": ["Healthcare Backend Developer"]
+  },
+  "subtask_role_rules": [
+    {
+      "keywords": ["implement", "creation", "create", "clinical api", "record creation"],
+      "roles": ["Healthcare Backend Developer"]
+    },
+    {
+      "keywords": ["validate", "testing", "test", "verify", "workflow testing"],
+      "roles": ["Healthcare QA Engineer"]
+    },
+    {
+      "keywords": ["save", "store", "persist", "database", "medical records"],
+      "roles": ["Database Developer"]
+    },
+    {
+      "keywords": ["display", "interface", "page", "screen", "dashboard"],
+      "roles": ["Healthcare UI Developer"]
+    }
+  ],
   "dependency_rules": [
     {
       "before": "create",

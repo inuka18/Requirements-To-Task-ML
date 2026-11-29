@@ -16,6 +16,10 @@ from nlp.domain_configuration_v17 import (
     get_available_roles,
     get_task_templates
 )
+from nlp.acceptance_criteria_normalizer import (
+    normalize_acceptance_criteria
+)
+
 # ---------------------------------------------------------
 # 1. ROLE RECOMMENDATION
 # ---------------------------------------------------------
@@ -300,16 +304,37 @@ def recommend_roles(action, context, project_config=None):
 
 def recommend_domain_roles(action, context, target, profile):
     """
-    Recommend roles using the selected domain profile.
+    Recommend roles using configurable action-role mappings first.
+    Use skill and alias matching as a fallback.
 
-    Only recommends configured roles with matching skills.
-    Returns an empty list when there is no reliable match.
+    Recommendations are not actual employee assignments.
     """
 
-    search_text = (
-        f"{action} {context} {target}"
-    ).lower()
+    configured_roles = profile.get("action_roles", {})
+    available_roles = {
+        role.get("name")
+        for role in profile.get("roles", [])
+        if isinstance(role, dict) and role.get("name")
+    }
 
+    # 1. Use the configured action-to-role mapping.
+    action_key = str(action).lower().strip()
+    mapped_roles = configured_roles.get(action_key, [])
+
+    if isinstance(mapped_roles, str):
+        mapped_roles = [mapped_roles]
+
+    if isinstance(mapped_roles, list):
+        valid_mapped_roles = [
+            role for role in mapped_roles
+            if role in available_roles
+        ]
+
+        if valid_mapped_roles:
+            return list(dict.fromkeys(valid_mapped_roles))
+
+    # 2. Fallback to skill and alias matching.
+    search_text = f"{action} {context} {target}".lower()
     scored_roles = []
 
     for role in profile.get("roles", []):
@@ -321,26 +346,21 @@ def recommend_domain_roles(action, context, target, profile):
 
         for skill in skills:
             skill = str(skill).lower().strip()
-
             if skill and skill in search_text:
                 score += 2
 
         for alias in aliases:
             alias = str(alias).lower().strip()
-
             if alias and alias in search_text:
                 score += 1
 
         if score > 0:
             scored_roles.append((score, role_name))
 
-    scored_roles.sort(
-        key=lambda item: (-item[0], item[1])
-    )
+    scored_roles.sort(key=lambda item: (-item[0], item[1]))
 
     return [
-        role_name
-        for score, role_name in scored_roles
+        role_name for score, role_name in scored_roles
     ]
 
 
@@ -350,15 +370,16 @@ def recommend_domain_roles(action, context, target, profile):
 
 def match_acceptance_criteria(action, objects, criteria):
     """
-    Find acceptance criteria related to the action or its objects.
+    Return descriptions of criteria related to the action or objects.
 
-    This is a keyword-based matching method. It does not claim
-    semantic understanding of every criterion.
+    Keeps the existing list-of-strings output for backward compatibility.
     """
 
     matched = []
 
-    action_words = set(re.findall(r"[a-z]+", action.lower()))
+    action_words = set(
+        re.findall(r"[a-z]+", action.lower())
+    )
 
     object_words = set(
         re.findall(r"[a-z]+", format_object(objects).lower())
@@ -366,18 +387,74 @@ def match_acceptance_criteria(action, objects, criteria):
 
     for criterion in criteria:
 
-        if not isinstance(criterion, str):
+        if isinstance(criterion, dict):
+            criterion_text = criterion.get("description", "")
+        elif isinstance(criterion, str):
+            criterion_text = criterion
+        else:
+            continue
+
+        criterion_text = clean_text(criterion_text)
+
+        if not criterion_text:
             continue
 
         criterion_words = set(
-            re.findall(r"[a-z]+", criterion.lower())
+            re.findall(r"[a-z]+", criterion_text.lower())
         )
 
         if (
             action_words.intersection(criterion_words)
             or object_words.intersection(criterion_words)
         ):
-            matched.append(clean_text(criterion))
+            matched.append(criterion_text)
+
+    return matched
+
+
+def match_acceptance_criteria_records(action, objects, criteria):
+    """
+    Return matching acceptance-criteria records with their original IDs.
+
+    These are suggestions only, not confirmed traceability links.
+    """
+
+    matched = []
+
+    action_words = set(
+        re.findall(r"[a-z]+", action.lower())
+    )
+
+    object_words = set(
+        re.findall(r"[a-z]+", format_object(objects).lower())
+    )
+
+    for criterion in criteria:
+
+        if not isinstance(criterion, dict):
+            continue
+
+        criterion_text = clean_text(
+            criterion.get("description", "")
+        )
+
+        criterion_id = criterion.get("criterion_id")
+
+        if not criterion_text or not criterion_id:
+            continue
+
+        criterion_words = set(
+            re.findall(r"[a-z]+", criterion_text.lower())
+        )
+
+        if (
+            action_words.intersection(criterion_words)
+            or object_words.intersection(criterion_words)
+        ):
+            matched.append({
+                "criterion_id": criterion_id,
+                "description": criterion_text
+            })
 
     return matched
 
@@ -385,6 +462,113 @@ def match_acceptance_criteria(action, objects, criteria):
 # ---------------------------------------------------------
 # 5. DYNAMIC SUBTASK GENERATION
 # ---------------------------------------------------------
+
+def recommend_subtask_roles(stage, target, domain_profile):
+    """
+    Recommend roles for an individual subtask using
+    configurable domain-specific keyword rules.
+
+    Uses whole-word matching and prioritizes the most
+    specific matching rule.
+
+    Returns an empty list when no reliable rule matches.
+    """
+
+    if not isinstance(domain_profile, dict):
+        return []
+
+    rules = domain_profile.get("subtask_role_rules", [])
+
+    if not isinstance(rules, list):
+        return []
+
+    available_roles = {
+        role.get("name")
+        for role in domain_profile.get("roles", [])
+        if isinstance(role, dict) and role.get("name")
+    }
+
+    search_text = f"{stage or ''} {target or ''}".lower()
+
+    matched_rules = []
+
+    for rule_index, rule in enumerate(rules):
+
+        if not isinstance(rule, dict):
+            continue
+
+        keywords = rule.get("keywords", [])
+        configured_roles = rule.get("roles", [])
+
+        if isinstance(keywords, str):
+            keywords = [keywords]
+
+        if isinstance(configured_roles, str):
+            configured_roles = [configured_roles]
+
+        if not isinstance(keywords, list):
+            continue
+
+        if not isinstance(configured_roles, list):
+            continue
+
+        valid_roles = [
+            role for role in configured_roles
+            if role in available_roles
+        ]
+
+        if not valid_roles:
+            continue
+
+        matched_keywords = []
+
+        for keyword in keywords:
+
+            keyword = str(keyword).lower().strip()
+
+            if not keyword:
+                continue
+
+            # Match complete words or phrases only.
+            pattern = (
+                r"(?<!\w)"
+                + re.escape(keyword)
+                + r"(?!\w)"
+            )
+
+            if re.search(pattern, search_text):
+                matched_keywords.append(keyword)
+
+        if not matched_keywords:
+            continue
+
+        # Prioritize the longest and most specific keyword.
+        specificity = max(
+            (len(keyword.split()), len(keyword))
+            for keyword in matched_keywords
+        )
+
+        matched_rules.append({
+            "specificity": specificity,
+            "roles": valid_roles,
+            "rule_index": rule_index
+        })
+
+    if not matched_rules:
+        return []
+
+    # Select one strongest rule.
+    # If specificity is tied, retain the first configured rule.
+    best_rule = max(
+        matched_rules,
+        key=lambda item: (
+            item["specificity"],
+            -item["rule_index"]
+        )
+    )
+
+    return list(dict.fromkeys(best_rule["roles"]))
+
 
 def generate_subtasks(
     action,
@@ -426,6 +610,16 @@ def generate_subtasks(
 
         subtask_id = f"{parent_id}-S{index:02d}"
 
+        # V19.3: Recommend roles for this individual subtask.
+        recommended_roles = []
+
+        if domain_profile:
+            recommended_roles = recommend_subtask_roles(
+                stage=stage,
+                target=target,
+                domain_profile=domain_profile
+            )
+
         subtasks.append({
             "subtask_id": subtask_id,
             "subtask_name": f"{stage} for {target}",
@@ -433,10 +627,27 @@ def generate_subtasks(
                 f"{stage} related to {target}."
             ),
             "sequence": index,
+
+            # V19.3 role recommendations.
+            "required_roles": recommended_roles,
+            "recommended_roles": recommended_roles,
+            "role_recommendation_status": (
+                "recommended"
+                if recommended_roles
+                else (
+                    "requires_review"
+                    if domain_profile
+                    else "not_configured"
+                )
+            ),
+
+            # Preserve existing dependency structure.
             "depends_on": (
                 [f"{parent_id}-S{index - 1:02d}"]
                 if index > 1 else []
             ),
+
+            # Preserve existing acceptance criteria.
             "acceptance_criteria": (
                 criteria if index == len(stages) else []
             )
@@ -483,13 +694,10 @@ def generate_dynamic_tasks(
         requirement.get("description", "")
     )
 
-    acceptance_criteria = requirement.get(
-        "acceptance_criteria",
-        []
+    acceptance_criteria = normalize_acceptance_criteria(
+        requirement.get("acceptance_criteria", []),
+        requirement_id
     )
-
-    if not isinstance(acceptance_criteria, list):
-        acceptance_criteria = []
 
     context_result = analysis["context_analysis"]
 
@@ -529,6 +737,15 @@ def generate_dynamic_tasks(
             objects,
             acceptance_criteria
         )
+        matched_criteria_records = match_acceptance_criteria_records(
+            action,
+            objects,
+            acceptance_criteria
+        )
+        suggested_criteria_ids = [
+            item["criterion_id"]
+            for item in matched_criteria_records
+        ]
 
         if domain_profile:
             roles = recommend_domain_roles(
@@ -573,6 +790,7 @@ def generate_dynamic_tasks(
             "priority": requirement.get("priority", "Medium"),
             "status": "To Do",
             "acceptance_criteria": matched_criteria,
+            "suggested_acceptance_criteria_ids": suggested_criteria_ids,
             "subtasks": subtasks
         })
 

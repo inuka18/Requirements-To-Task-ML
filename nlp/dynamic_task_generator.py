@@ -465,22 +465,25 @@ def match_acceptance_criteria_records(action, objects, criteria):
 
 def recommend_subtask_roles(stage, target, domain_profile):
     """
-    Recommend roles for an individual subtask using
-    configurable domain-specific keyword rules.
+    Recommend roles using configurable domain rules.
 
-    Uses whole-word matching and prioritizes the most
-    specific matching rule.
-
-    Returns an empty list when no reliable rule matches.
+    Returns:
+        roles: Recommended roles
+        explanation: Evidence supporting recommendations
+        status: recommended or requires_review
     """
 
     if not isinstance(domain_profile, dict):
-        return []
+        return {
+            "roles": [],
+            "explanation": [],
+            "status": "requires_review"
+        }
 
     rules = domain_profile.get("subtask_role_rules", [])
 
     if not isinstance(rules, list):
-        return []
+        rules = []
 
     available_roles = {
         role.get("name")
@@ -492,7 +495,7 @@ def recommend_subtask_roles(stage, target, domain_profile):
 
     matched_rules = []
 
-    for rule_index, rule in enumerate(rules):
+    for index, rule in enumerate(rules):
 
         if not isinstance(rule, dict):
             continue
@@ -542,32 +545,57 @@ def recommend_subtask_roles(stage, target, domain_profile):
         if not matched_keywords:
             continue
 
-        # Prioritize the longest and most specific keyword.
-        specificity = max(
-            (len(keyword.split()), len(keyword))
-            for keyword in matched_keywords
-        )
-
         matched_rules.append({
-            "specificity": specificity,
             "roles": valid_roles,
-            "rule_index": rule_index
+            "rule_id": rule.get("rule_id", f"RULE_{index + 1}"),
+            "matched_keywords": matched_keywords,
+            "priority": (
+                rule.get("priority", 0)
+                if isinstance(rule.get("priority", 0), (int, float))
+                else 0
+            ),
+            "specificity": max(
+                len(keyword) for keyword in matched_keywords
+            ),
+            "rule_index": index
         })
 
     if not matched_rules:
-        return []
+        return {
+            "roles": [],
+            "explanation": [],
+            "status": "requires_review"
+        }
 
-    # Select one strongest rule.
-    # If specificity is tied, retain the first configured rule.
+    # Select the highest-priority rule, then the most specific match.
     best_rule = max(
         matched_rules,
         key=lambda item: (
+            item["priority"],
             item["specificity"],
             -item["rule_index"]
         )
     )
 
-    return list(dict.fromkeys(best_rule["roles"]))
+    explanation = [
+        {
+            "role": role,
+            "rule_id": best_rule["rule_id"],
+            "matched_keywords": best_rule["matched_keywords"],
+            "priority": best_rule["priority"],
+            "evidence": (
+                "Recommended because the subtask matched "
+                "the configured domain rule."
+            )
+        }
+        for role in best_rule["roles"]
+    ]
+
+    return {
+        "roles": best_rule["roles"],
+        "explanation": explanation,
+        "status": "recommended"
+    }
 
 
 def generate_subtasks(
@@ -611,14 +639,12 @@ def generate_subtasks(
         subtask_id = f"{parent_id}-S{index:02d}"
 
         # V19.3: Recommend roles for this individual subtask.
-        recommended_roles = []
-
-        if domain_profile:
-            recommended_roles = recommend_subtask_roles(
-                stage=stage,
-                target=target,
-                domain_profile=domain_profile
-            )
+        role_result = recommend_subtask_roles(
+            stage,
+            target,
+            domain_profile
+        )
+        recommended_roles = role_result["roles"]
 
         subtasks.append({
             "subtask_id": subtask_id,
@@ -631,15 +657,8 @@ def generate_subtasks(
             # V19.3 role recommendations.
             "required_roles": recommended_roles,
             "recommended_roles": recommended_roles,
-            "role_recommendation_status": (
-                "recommended"
-                if recommended_roles
-                else (
-                    "requires_review"
-                    if domain_profile
-                    else "not_configured"
-                )
-            ),
+            "role_recommendation_status": role_result["status"],
+            "role_recommendation_explanation": role_result["explanation"],
 
             # Preserve existing dependency structure.
             "depends_on": (

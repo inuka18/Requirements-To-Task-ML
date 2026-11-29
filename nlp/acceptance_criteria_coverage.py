@@ -1,6 +1,8 @@
 
 import re
-
+from nlp.acceptance_criteria_normalizer import (
+    normalize_acceptance_criteria
+)
 
 # ---------------------------------------------------------
 # V13: ACCEPTANCE CRITERIA COVERAGE INTELLIGENCE
@@ -407,6 +409,9 @@ def analyze_acceptance_criteria_coverage(
     """
     Analyse every acceptance criterion against generated subtasks.
 
+    Supports both string and dictionary criteria.
+    Preserves original criterion IDs.
+
     Possible statuses:
         potentially_covered
         partially_covered
@@ -422,15 +427,15 @@ def analyze_acceptance_criteria_coverage(
     needs_review = []
     recommendations = []
 
-    for index, criterion in enumerate(
+    normalized_criteria = normalize_acceptance_criteria(
         acceptance_criteria,
-        start=1
-    ):
+        requirement_id
+    )
 
-        if not isinstance(criterion, str) or not criterion.strip():
-            continue
+    for criterion_item in normalized_criteria:
 
-        criterion_id = f"{requirement_id}-AC{index:03d}"
+        criterion_id = criterion_item["criterion_id"]
+        criterion = criterion_item["description"]
 
         best_match = find_best_matching_subtask(
             criterion,
@@ -538,16 +543,9 @@ def analyze_acceptance_criteria_coverage(
             "needs_human_review": len(needs_review),
             "additional_subtasks_recommended": len(recommendations)
         },
-        "covered_criteria": covered,
+        "potentially_covered_criteria": covered,
         "partially_covered_criteria": partial,
-        "missing_criteria": missing,
+        "not_covered_criteria": missing,
         "criteria_needing_review": needs_review,
-        "recommended_subtasks": recommendations,
-        "evaluation_method": (
-            "rule_based_action_and_content_matching"
-        ),
-        "automation_note": (
-            "Coverage results are recommendations, not proof "
-            "that the acceptance criterion is satisfied."
-        )
+        "recommended_subtasks": recommendations
     }

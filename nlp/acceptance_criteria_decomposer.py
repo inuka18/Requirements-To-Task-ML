@@ -1,6 +1,8 @@
 
 import re
-
+from nlp.acceptance_criteria_normalizer import (
+    normalize_acceptance_criteria
+)
 
 CRITERION_PATTERNS = [
     {
@@ -46,6 +48,12 @@ CRITERION_PATTERNS = [
         "role": ["Backend Developer", "Frontend Developer"]
     },
     {
+        "pattern": r"\b(assign|allocate|appoint)\w*\b",
+        "action": "assign",
+        "task": "Assign {target}",
+        "role": ["Backend Developer"]
+    },
+    {
         "pattern": r"\b(update|modify|edit|change)\w*\b",
         "action": "update",
         "task": "Update {target}",
@@ -66,24 +74,45 @@ def normalize(text):
 
 def extract_target(criterion):
     """
-    Simple target extraction.
-    This is a baseline and should later be improved using spaCy.
+    Extract the target object without repeating the action.
     """
 
     text = normalize(criterion)
 
+    # Remove common requirement subjects.
     text = re.sub(
-        r"^(the system|users|user|customers|administrators|managers)\s+",
+        r"^(the\s+system|system|users|user|customers|"
+        r"administrators|administrator|admins|admin|"
+        r"managers|manager)\s+",
         "",
         text
     )
 
+    # Remove modal and supporting words.
     text = re.sub(
-        r"\b(can|must|shall|should|successfully|system)\b",
+        r"\b(can|must|shall|should|successfully|allow|"
+        r"allows|able|to)\b",
         "",
         text
     )
 
+    # Remove leading action verbs to avoid duplicate task names.
+    action_words = (
+        r"create|register|add|update|modify|edit|change|"
+        r"delete|remove|erase|assign|allocate|appoint|"
+        r"validate|check|verify|confirm|display|show|view|"
+        r"present|store|save|persist|record|upload|attach|"
+        r"submit|generate|produce|prepare|send|deliver|dispatch"
+    )
+
+    text = re.sub(
+        rf"^\s*(?:{action_words})\w*\b",
+        "",
+        text
+    )
+
+    # Remove leading articles and clean whitespace.
+    text = re.sub(r"^\s*(a|an|the)\s+", "", text)
     text = re.sub(r"\s+", " ", text).strip(" .")
 
     return text or "required functionality"
@@ -144,12 +173,15 @@ def decompose_acceptance_criteria(
     covered = []
     needs_review = []
 
-    for index, criterion in enumerate(acceptance_criteria, start=1):
+    normalized_criteria = normalize_acceptance_criteria(
+        acceptance_criteria,
+        requirement_id
+    )
 
-        if not isinstance(criterion, str) or not criterion.strip():
-            continue
+    for criterion_item in normalized_criteria:
 
-        criterion_id = f"{requirement_id}-AC{index:03d}"
+        criterion_id = criterion_item["criterion_id"]
+        criterion = criterion_item["description"]
 
         required_work = identify_required_work(criterion)
 
@@ -191,7 +223,8 @@ def decompose_acceptance_criteria(
 
             recommendations.append({
                 "suggested_subtask_id": (
-                    f"{requirement_id}-V12-S{len(recommendations) + 1:03d}"
+                    f"{requirement_id}-V12-S"
+                    f"{len(recommendations) + 1:03d}"
                 ),
                 "criterion_id": criterion_id,
                 "subtask_name": required_work["task_template"].format(

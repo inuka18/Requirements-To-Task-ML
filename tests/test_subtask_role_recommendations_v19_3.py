@@ -20,9 +20,11 @@ class TestSubtaskRoleRecommendationsV193(unittest.TestCase):
         )
 
         self.assertEqual(
-            roles,
+            roles["roles"],
             ["Backend Developer"]
         )
+        self.assertEqual(roles["status"], "recommended")
+        self.assertTrue(roles["explanation"])
 
     def test_generic_validation_subtask_role(self):
         profile = load_domain_profile("generic")
@@ -34,7 +36,7 @@ class TestSubtaskRoleRecommendationsV193(unittest.TestCase):
         )
 
         self.assertEqual(
-            roles,
+            roles["roles"],
             ["QA Engineer"]
         )
 
@@ -48,7 +50,7 @@ class TestSubtaskRoleRecommendationsV193(unittest.TestCase):
         )
 
         self.assertEqual(
-            roles,
+            roles["roles"],
             ["Database Developer"]
         )
 
@@ -68,12 +70,12 @@ class TestSubtaskRoleRecommendationsV193(unittest.TestCase):
         )
 
         self.assertEqual(
-            backend_roles,
+            backend_roles["roles"],
             ["Healthcare Backend Developer"]
         )
 
         self.assertEqual(
-            qa_roles,
+            qa_roles["roles"],
             ["Healthcare QA Engineer"]
         )
 
@@ -86,7 +88,8 @@ class TestSubtaskRoleRecommendationsV193(unittest.TestCase):
             profile
         )
 
-        self.assertEqual(roles, [])
+        self.assertEqual(roles["roles"], [])
+        self.assertEqual(roles["status"], "requires_review")
 
     def test_subtask_dependencies_and_acceptance_criteria_preserved(self):
         profile = load_domain_profile("generic")

@@ -1,5 +1,6 @@
 
 import re
+from nlp.acceptance_criteria_normalizer import normalize_acceptance_criteria
 
 
 ACTION_SYNONYMS = {
@@ -80,20 +81,29 @@ def map_acceptance_criteria(
     mappings = []
     unmatched = []
 
-    for index, criterion in enumerate(
+    normalized_criteria = normalize_acceptance_criteria(
         acceptance_criteria,
-        start=1
-    ):
-        if not isinstance(criterion, str) or not criterion.strip():
-            continue
+        requirement_id
+    )
+
+    for criterion_item in normalized_criteria:
+
+        criterion_id = criterion_item["criterion_id"]
+        criterion = criterion_item["description"]
 
         best_task = None
         best_score = 0
         best_method = None
 
         for task in tasks:
-            action = task.get("source_action", "").lower()
+            action = str(
+                task.get("source_action", "")
+            ).lower()
+
             objects = task.get("objects", [])
+
+            if isinstance(objects, str):
+                objects = [objects]
 
             action_matches = find_action_matches(
                 action,
@@ -106,7 +116,10 @@ def map_acceptance_criteria(
             )
 
             criterion_words = tokenize(criterion)
-            object_words = tokenize(" ".join(objects))
+
+            object_words = tokenize(
+                " ".join(str(obj) for obj in objects)
+            )
 
             object_overlap = criterion_words.intersection(
                 object_words
@@ -130,8 +143,6 @@ def map_acceptance_criteria(
                     best_method = "context_match"
                 else:
                     best_method = "object_overlap"
-
-        criterion_id = f"{requirement_id}-AC{index:03d}"
 
         if best_task is not None and best_score >= 2:
             mappings.append({

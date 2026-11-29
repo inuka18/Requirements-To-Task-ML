@@ -57,24 +57,58 @@
   },
   "subtask_role_rules": [
     {
-      "keywords": ["implement", "creation", "create", "api", "business logic"],
-      "roles": ["Backend Developer"]
+      "rule_id": "BACKEND_IMPLEMENTATION",
+      "keywords": ["implement", "creation", "create", "api", "business logic", "endpoint"],
+      "roles": ["Backend Developer"],
+      "priority": 80
     },
     {
-      "keywords": ["validate", "testing", "test", "verify", "quality"],
-      "roles": ["QA Engineer"]
+      "rule_id": "DATABASE_OPERATIONS",
+      "keywords": ["save", "store", "persist", "database", "record", "query", "schema"],
+      "roles": ["Database Developer"],
+      "priority": 90
     },
     {
-      "keywords": ["save", "store", "persist", "database", "record"],
-      "roles": ["Database Developer"]
+      "rule_id": "QUALITY_VALIDATION",
+      "keywords": ["validate", "testing", "test", "verify", "quality", "test cases"],
+      "roles": ["QA Engineer"],
+      "priority": 90
     },
     {
-      "keywords": ["display", "interface", "page", "screen", "dashboard"],
-      "roles": ["Frontend Developer"]
+      "rule_id": "FRONTEND_DEVELOPMENT",
+      "keywords": ["display", "interface", "page", "screen", "dashboard", "frontend", "user interface"],
+      "roles": ["Frontend Developer"],
+      "priority": 80
     },
     {
-      "keywords": ["design", "wireframe", "prototype", "user experience"],
-      "roles": ["UI/UX Designer"]
+      "rule_id": "UI_UX_DESIGN",
+      "keywords": ["design", "wireframe", "prototype", "user experience", "layout"],
+      "roles": ["UI/UX Designer"],
+      "priority": 90
+    },
+    {
+      "rule_id": "SECURITY_IMPLEMENTATION",
+      "keywords": ["security", "authentication", "authorization", "encryption", "access control"],
+      "roles": ["Backend Developer"],
+      "priority": 100
+    },
+    {
+      "rule_id": "SYSTEM_INTEGRATION",
+      "keywords": ["integration", "integrate", "third-party api", "external service"],
+      "roles": ["Backend Developer"],
+      "priority": 90
+    },
+    {
+      "rule_id": "DEPLOYMENT_OPERATIONS",
+      "keywords": ["deploy", "deployment", "server configuration", "infrastructure", "ci/cd"],
+      "roles": ["Backend Developer"],
+      "priority": 90
+    },
+    {
+      "rule_id": "REPORTING",
+      "keywords": ["report generation", "reporting", "analytics", "export report"],
+      "roles": ["Backend Developer"],
+      "priority": 85
     }
   ],
   "dependency_rules": [

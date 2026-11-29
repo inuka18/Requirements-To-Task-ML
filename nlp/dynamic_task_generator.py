@@ -9,6 +9,13 @@ from nlp.acceptance_criteria_decomposer import (
 from nlp.acceptance_criteria_coverage import (
     analyze_acceptance_criteria_coverage
 )
+from nlp.task_quality_evaluator_v16 import evaluate_task_quality
+from nlp.domain_configuration_v17 import (
+    load_domain_profile,
+    resolve_action,
+    get_available_roles,
+    get_task_templates
+)
 # ---------------------------------------------------------
 # 1. ROLE RECOMMENDATION
 # ---------------------------------------------------------
@@ -291,6 +298,52 @@ def recommend_roles(action, context, project_config=None):
     return combined
 
 
+def recommend_domain_roles(action, context, target, profile):
+    """
+    Recommend roles using the selected domain profile.
+
+    Only recommends configured roles with matching skills.
+    Returns an empty list when there is no reliable match.
+    """
+
+    search_text = (
+        f"{action} {context} {target}"
+    ).lower()
+
+    scored_roles = []
+
+    for role in profile.get("roles", []):
+        role_name = role.get("name", "")
+        skills = role.get("skills", [])
+        aliases = role.get("aliases", [])
+
+        score = 0
+
+        for skill in skills:
+            skill = str(skill).lower().strip()
+
+            if skill and skill in search_text:
+                score += 2
+
+        for alias in aliases:
+            alias = str(alias).lower().strip()
+
+            if alias and alias in search_text:
+                score += 1
+
+        if score > 0:
+            scored_roles.append((score, role_name))
+
+    scored_roles.sort(
+        key=lambda item: (-item[0], item[1])
+    )
+
+    return [
+        role_name
+        for score, role_name in scored_roles
+    ]
+
+
 # ---------------------------------------------------------
 # 4. ACCEPTANCE CRITERIA MAPPING
 # ---------------------------------------------------------
@@ -333,14 +386,29 @@ def match_acceptance_criteria(action, objects, criteria):
 # 5. DYNAMIC SUBTASK GENERATION
 # ---------------------------------------------------------
 
-def generate_subtasks(action, objects, parent_id, criteria):
+def generate_subtasks(
+    action,
+    objects,
+    parent_id,
+    criteria,
+    domain_profile=None
+):
     """
-    Generate subtasks based on the extracted action and object.
-
-    Uses action lifecycle stages as a fallback strategy.
+    Generate subtasks using domain templates when available.
+    Otherwise, use the existing ACTION_STAGES.
     """
 
-    stages = ACTION_STAGES.get(
+    domain_templates = []
+
+    if domain_profile:
+        domain_templates = get_task_templates(
+            action,
+            domain_profile
+        )
+
+    # Use domain-specific templates first.
+    # Preserve existing lifecycle stages as fallback.
+    stages = domain_templates or ACTION_STAGES.get(
         action,
         [
             f"Identify the requirements for {action}",
@@ -381,7 +449,11 @@ def generate_subtasks(action, objects, parent_id, criteria):
 # 6. DYNAMIC PARENT TASK GENERATION
 # ---------------------------------------------------------
 
-def generate_dynamic_tasks(requirement, project_config=None):
+def generate_dynamic_tasks(
+    requirement,
+    project_config=None,
+    domain_id=None
+):
     """
     Generate Agile parent tasks and subtasks from a requirement.
 
@@ -395,6 +467,17 @@ def generate_dynamic_tasks(requirement, project_config=None):
         "requirement_id",
         "REQ-UNKNOWN"
     )
+
+    # =========================================================
+    # V17.1: LOAD DOMAIN CONFIGURATION
+    # =========================================================
+    if domain_id is None and isinstance(project_config, dict):
+        domain_id = project_config.get("domain_id")
+
+    domain_profile = None
+
+    if domain_id:
+        domain_profile = load_domain_profile(domain_id)
 
     description = clean_text(
         requirement.get("description", "")
@@ -418,7 +501,18 @@ def generate_dynamic_tasks(requirement, project_config=None):
 
     for index, action_info in enumerate(actions, start=1):
 
-        action = action_info["action"]
+        original_action = action_info["action"]
+        action = original_action
+
+        # V17.1: Normalize action using selected domain.
+        if domain_profile:
+            resolved_action = resolve_action(
+                original_action,
+                domain_profile
+            )
+
+            if resolved_action:
+                action = resolved_action
 
         objects = action_info.get("objects", [])
 
@@ -436,17 +530,26 @@ def generate_dynamic_tasks(requirement, project_config=None):
             acceptance_criteria
         )
 
-        roles = recommend_roles(
-            action,
-            primary_context,
-            project_config
-        )
+        if domain_profile:
+            roles = recommend_domain_roles(
+                action,
+                primary_context,
+                target,
+                domain_profile
+            )
+        else:
+            roles = recommend_roles(
+                action,
+                primary_context,
+                project_config
+            )
 
         subtasks = generate_subtasks(
             action,
             objects,
             parent_id,
-            matched_criteria
+            matched_criteria,
+            domain_profile
         )
 
         generated_tasks.append({
@@ -456,7 +559,13 @@ def generate_dynamic_tasks(requirement, project_config=None):
             "description": (
                 f"Implement the requirement to {action} {target}."
             ),
-            "source_action": action,
+            "source_action": original_action,
+            "original_action": original_action,
+            "canonical_action": action,
+            "domain_id": (
+                domain_profile["domain_id"]
+                if domain_profile else "legacy_default"
+            ),
             "objects": objects,
             "business_context": primary_context,
             "all_contexts": context_result["all_contexts"],
@@ -483,6 +592,13 @@ def generate_dynamic_tasks(requirement, project_config=None):
         acceptance_criteria
     )
 
+    # =========================================================
+    # V16: UNIVERSAL TASK QUALITY EVALUATION
+    # =========================================================
+    v16_quality_result = evaluate_task_quality(
+        tasks=generated_tasks
+    )
+
     return {
         "requirement_id": requirement_id,
         "requirement_description": description,
@@ -493,6 +609,15 @@ def generate_dynamic_tasks(requirement, project_config=None):
         "acceptance_criteria_traceability": criteria_mapping,
         "acceptance_criteria_decomposition": v12_result,
         "acceptance_criteria_coverage_analysis": v13_result,
+        "domain_configuration": (
+            {
+                "domain_id": domain_profile["domain_id"],
+                "domain_name": domain_profile["domain_name"],
+                "available_roles": get_available_roles(domain_profile)
+            }
+            if domain_profile else None
+        ),
+        "task_quality_evaluation": v16_quality_result,
         "generation_method": "hybrid_rule_based_dynamic_generation",
         "analysis_status": "completed" if generated_tasks else "needs_review"
     }

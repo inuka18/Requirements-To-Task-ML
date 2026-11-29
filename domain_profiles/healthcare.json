@@ -1,0 +1,87 @@
+{
+  "domain_id": "healthcare",
+  "domain_name": "Healthcare Software",
+  "description": "Requirements for healthcare and clinical systems",
+  "actions": {
+    "create": ["create", "register", "enroll"],
+    "update": ["update", "modify", "revise"],
+    "retrieve": ["retrieve", "fetch", "view"],
+    "display": ["display", "show", "present"],
+    "validate": ["validate", "verify", "check"],
+    "assign": ["assign", "allocate"],
+    "send": ["send", "notify", "alert"]
+  },
+  "roles": [
+    {
+      "name": "Healthcare Backend Developer",
+      "aliases": ["clinical backend developer"],
+      "skills": [
+        "patient records",
+        "record creation",
+        "clinical api",
+        "appointment management",
+        "authentication"
+      ]
+    },
+    {
+      "name": "Healthcare UI Developer",
+      "aliases": ["clinical frontend developer"],
+      "skills": [
+        "patient interface",
+        "appointment interface",
+        "frontend",
+        "dashboard"
+      ]
+    },
+    {
+      "name": "Healthcare QA Engineer",
+      "aliases": ["clinical software tester"],
+      "skills": [
+        "clinical testing",
+        "validation",
+        "test cases",
+        "workflow testing"
+      ]
+    },
+    {
+      "name": "Database Developer",
+      "aliases": ["healthcare database engineer"],
+      "skills": [
+        "patient database",
+        "medical records",
+        "database",
+        "data storage"
+      ]
+    }
+  ],
+  "dependency_rules": [
+    {
+      "before": "create",
+      "after": "assign",
+      "reason": "A patient or appointment record must exist before assignment."
+    },
+    {
+      "before": "create",
+      "after": "display",
+      "reason": "The record must exist before it can be displayed."
+    }
+  ],
+  "task_templates": {
+    "create": [
+      "Implement record creation",
+      "Validate required information",
+      "Save the record securely"
+    ],
+    "retrieve": [
+      "Retrieve the requested record",
+      "Check access permissions",
+      "Return the required information"
+    ]
+  },
+  "quality_rules": {
+    "minimum_task_name_length": 8,
+    "require_description": true,
+    "require_role": true,
+    "require_requirement_traceability": true
+  }
+}

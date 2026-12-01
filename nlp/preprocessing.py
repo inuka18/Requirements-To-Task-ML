@@ -131,7 +131,8 @@ ACTION_VERBS = {
     "calculate", "display", "show", "upload",
     "download", "search", "filter", "approve",
     "reject", "manage", "process", "review",
-    "track", "monitor", "export", "import"
+    "track", "monitor", "export", "import",
+    "restart", "encrypt", "synchronize"
 }
 
 

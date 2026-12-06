@@ -1,0 +1,4 @@
+task_id,member_id,resource_eligible,remaining_capacity_hours,rule_failure_reasons,rule_warnings,ml_suitability_probability,recommendation,recommendation_rank
+T001,M001,True,30.0,,,0.9403872984588916,RECOMMENDED,1
+T001,M002,True,12.0,,Capacity is sufficient but has limited spare buffer,0.8587060802014223,RECOMMENDED,2
+T001,M003,False,0.0,"Role is not compatible with required role; Skill match is below 60%; Insufficient capacity: 0.00h available, 12.00h required",,0.043095884672706815,NOT_ELIGIBLE,3

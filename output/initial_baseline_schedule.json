@@ -1,0 +1,75 @@
+{
+    "schedule_name": "Initial Baseline Schedule",
+    "project_start_date": "2026-12-07",
+    "hours_per_workday": 8.0,
+    "working_days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+    ],
+    "daily_work_start_time": "09:00",
+    "holidays": [],
+    "sprint_working_days": 10,
+    "sprint_end_date": "2026-12-18",
+    "project_config_snapshot": {
+        "project_id": "PROJECT-001",
+        "project_start_date": "2026-12-07",
+        "working_hours_per_day": 8,
+        "working_days": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+        ],
+        "sprint_duration_working_days": 10,
+        "daily_work_start_time": "09:00",
+        "holidays": [],
+        "leave_policy": {
+            "full_day_hours": 8,
+            "half_day_hours": 4
+        }
+    },
+    "scheduling_method": "Dependency-aware greedy resource-constrained scheduling",
+    "scheduled_task_count": 0,
+    "unscheduled_task_count": 7,
+    "scheduled_tasks": [],
+    "unscheduled_tasks": [
+        {
+            "task_id": "REQ-101-T001-S01",
+            "reason": "No eligible hybrid resource candidate found for this task."
+        },
+        {
+            "task_id": "REQ-101-T001-S02",
+            "reason": "No eligible hybrid resource candidate found for this task."
+        },
+        {
+            "task_id": "REQ-101-T001-S03",
+            "reason": "No eligible hybrid resource candidate found for this task."
+        },
+        {
+            "task_id": "REQ-101-T002-S01",
+            "reason": "No eligible hybrid resource candidate found for this task."
+        },
+        {
+            "task_id": "REQ-101-T002-S02",
+            "reason": "No eligible hybrid resource candidate found for this task."
+        },
+        {
+            "task_id": "REQ-101-T002-S03",
+            "reason": "No eligible hybrid resource candidate found for this task."
+        },
+        {
+            "task_id": "REQ-101-T002-S04",
+            "reason": "No eligible hybrid resource candidate found for this task."
+        }
+    ],
+    "limitations": [
+        "This initial version assigns one primary team member per task.",
+        "Project-configured public holidays are skipped; individual member leave calendars still need integration.",
+        "Multi-member effort splitting and adaptive re-optimization are later steps.",
+        "The schedule uses synthetic-model effort estimates unless real project data is supplied."
+    ]
+}

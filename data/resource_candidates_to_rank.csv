@@ -1,0 +1,4 @@
+﻿task_id,member_id,task_type,task_complexity,task_effort_hours,story_points,dependency_count,required_role,member_role,skill_match_score,experience_level,similar_tasks_completed,historical_completion_rate,current_workload_hours,daily_capacity_hours,available_hours_next_sprint,leave_hours_next_sprint,current_team_assignment_count,utilization_rate
+T001,M001,API,medium,12,5,1,Backend Developer,Backend Developer,0.95,senior,12,0.95,10,8,40,0,1,0.45
+T001,M002,API,medium,12,5,1,Backend Developer,Full Stack Developer,0.82,mid,8,0.90,16,8,32,4,2,0.65
+T001,M003,API,medium,12,5,1,Backend Developer,Frontend Developer,0.45,junior,3,0.75,20,6,20,8,3,0.85

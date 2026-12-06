@@ -1,29 +1,19 @@
-
 {
-  "project_id": "PROJECT-001",
-  "project_name": "InSpiD Tech",
-  "project_type": "Software Development",
-  "methodology": "Scrum",
-  "technology_stack": [
-    "React",
-    "Python",
-    "MongoDB"
-  ],
-  "roles": [
-    "Backend Developer",
-    "Frontend Developer",
-    "Database Developer",
-    "QA Engineer",
-    "DevOps Engineer",
-    "UI/UX Designer"
-  ],
-  "working_days": [
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday"
-  ],
-  "working_hours_per_day": 8,
-  "sprint_duration_days": 10
+    "project_id": "PROJECT-001",
+    "project_start_date": "2026-12-07",
+    "working_hours_per_day": 8,
+    "working_days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+    ],
+    "sprint_duration_working_days": 10,
+    "daily_work_start_time": "09:00",
+    "holidays": [],
+    "leave_policy": {
+        "full_day_hours": 8,
+        "half_day_hours": 4
+    }
 }

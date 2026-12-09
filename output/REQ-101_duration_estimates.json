@@ -31,49 +31,88 @@
     },
     "summary": {
         "parent_task_count": 2,
-        "executable_task_count": 7,
-        "dependency_count": 5,
-        "total_estimated_effort_hours": 130.48,
+        "executable_task_count": 11,
+        "dependency_count": 10,
+        "total_estimated_effort_hours": 200.86,
         "target_unit": "person-hours"
     },
     "parent_task_estimates": [
         {
-            "task_id": "REQ-101-T001",
-            "task_name": "Create employee accounts",
-            "estimated_effort_hours": 55.46,
+            "task_id": "T001",
+            "task_name": "Develop employee accounts creation functionality",
+            "estimated_effort_hours": 109.5,
             "target_unit": "person-hours",
-            "subtask_count": 3,
+            "subtask_count": 6,
             "subtask_ids": [
-                "REQ-101-T001-S01",
-                "REQ-101-T001-S02",
-                "REQ-101-T001-S03"
+                "T001-S01",
+                "T001-S02",
+                "T001-S03",
+                "T001-S04",
+                "T001-S05",
+                "T001-S06"
             ],
             "estimation_method": "sum_of_subtask_estimates"
         },
         {
-            "task_id": "REQ-101-T002",
-            "task_name": "Assign user roles",
-            "estimated_effort_hours": 75.02,
+            "task_id": "T002",
+            "task_name": "Develop user roles assignment functionality",
+            "estimated_effort_hours": 91.36,
             "target_unit": "person-hours",
-            "subtask_count": 4,
+            "subtask_count": 5,
             "subtask_ids": [
-                "REQ-101-T002-S01",
-                "REQ-101-T002-S02",
-                "REQ-101-T002-S03",
-                "REQ-101-T002-S04"
+                "T002-S01",
+                "T002-S02",
+                "T002-S03",
+                "T002-S04",
+                "T002-S05"
             ],
             "estimation_method": "sum_of_subtask_estimates"
         }
     ],
     "subtask_estimates": [
         {
-            "task_id": "REQ-101-T001-S01",
-            "parent_task_id": "REQ-101-T001",
-            "task_name": "Implement creation logic for employee accounts",
+            "task_id": "T001-S01",
+            "parent_task_id": "T001",
+            "task_name": "Design employee accounts registration interface",
+            "item_type": "subtask",
+            "required_roles": [
+                "UI/UX Designer"
+            ],
+            "recommended_roles": [],
+            "required_skills": [],
+            "role_skills": [],
+            "features": {
+                "task_type": "ui_ux_design",
+                "complexity": "medium",
+                "story_points": 5,
+                "dependency_count": 0,
+                "experience_level": "mid",
+                "skill_match": 0.75,
+                "requirement_changes": 0,
+                "acceptance_criteria_count": 1,
+                "uncertainty_level": "medium",
+                "codebase_familiarity": 0.65
+            },
+            "acceptance_criteria": {
+                "criterion_ids": [
+                    "AC-001"
+                ],
+                "source": "inherited_from_parent_task"
+            },
+            "estimated_effort_hours": 17.86,
+            "target_unit": "person-hours"
+        },
+        {
+            "task_id": "T001-S02",
+            "parent_task_id": "T001",
+            "task_name": "Implement employee accounts creation API",
             "item_type": "subtask",
             "required_roles": [
                 "Backend Developer"
             ],
+            "recommended_roles": [],
+            "required_skills": [],
+            "role_skills": [],
             "features": {
                 "task_type": "development",
                 "complexity": "medium",
@@ -96,13 +135,16 @@
             "target_unit": "person-hours"
         },
         {
-            "task_id": "REQ-101-T001-S02",
-            "parent_task_id": "REQ-101-T001",
-            "task_name": "Validate input data for employee accounts",
+            "task_id": "T001-S03",
+            "parent_task_id": "T001",
+            "task_name": "Validate account registration information",
             "item_type": "subtask",
             "required_roles": [
-                "QA Engineer"
+                "Backend Developer"
             ],
+            "recommended_roles": [],
+            "required_skills": [],
+            "role_skills": [],
             "features": {
                 "task_type": "testing",
                 "complexity": "medium",
@@ -125,13 +167,16 @@
             "target_unit": "person-hours"
         },
         {
-            "task_id": "REQ-101-T001-S03",
-            "parent_task_id": "REQ-101-T001",
-            "task_name": "Save the created information for employee accounts",
+            "task_id": "T001-S04",
+            "parent_task_id": "T001",
+            "task_name": "Store employee accounts details",
             "item_type": "subtask",
             "required_roles": [
                 "Database Developer"
             ],
+            "recommended_roles": [],
+            "required_skills": [],
+            "role_skills": [],
             "features": {
                 "task_type": "development",
                 "complexity": "medium",
@@ -154,40 +199,16 @@
             "target_unit": "person-hours"
         },
         {
-            "task_id": "REQ-101-T002-S01",
-            "parent_task_id": "REQ-101-T002",
-            "task_name": "Identify assignment rules and eligible targets for user roles",
-            "item_type": "subtask",
-            "required_roles": [],
-            "features": {
-                "task_type": "development",
-                "complexity": "medium",
-                "story_points": 5,
-                "dependency_count": 0,
-                "experience_level": "mid",
-                "skill_match": 0.75,
-                "requirement_changes": 0,
-                "acceptance_criteria_count": 1,
-                "uncertainty_level": "medium",
-                "codebase_familiarity": 0.65
-            },
-            "acceptance_criteria": {
-                "criterion_ids": [
-                    "AC-002"
-                ],
-                "source": "inherited_from_parent_task"
-            },
-            "estimated_effort_hours": 19.56,
-            "target_unit": "person-hours"
-        },
-        {
-            "task_id": "REQ-101-T002-S02",
-            "parent_task_id": "REQ-101-T002",
-            "task_name": "Implement the assignment operation for user roles",
+            "task_id": "T001-S05",
+            "parent_task_id": "T001",
+            "task_name": "Implement account creation error handling",
             "item_type": "subtask",
             "required_roles": [
                 "Backend Developer"
             ],
+            "recommended_roles": [],
+            "required_skills": [],
+            "role_skills": [],
             "features": {
                 "task_type": "development",
                 "complexity": "medium",
@@ -202,7 +223,7 @@
             },
             "acceptance_criteria": {
                 "criterion_ids": [
-                    "AC-002"
+                    "AC-001"
                 ],
                 "source": "inherited_from_parent_task"
             },
@@ -210,42 +231,176 @@
             "target_unit": "person-hours"
         },
         {
-            "task_id": "REQ-101-T002-S03",
-            "parent_task_id": "REQ-101-T002",
-            "task_name": "Save the assignment for user roles",
-            "item_type": "subtask",
-            "required_roles": [
-                "Database Developer"
-            ],
-            "features": {
-                "task_type": "development",
-                "complexity": "medium",
-                "story_points": 5,
-                "dependency_count": 1,
-                "experience_level": "mid",
-                "skill_match": 0.75,
-                "requirement_changes": 0,
-                "acceptance_criteria_count": 1,
-                "uncertainty_level": "medium",
-                "codebase_familiarity": 0.65
-            },
-            "acceptance_criteria": {
-                "criterion_ids": [
-                    "AC-002"
-                ],
-                "source": "inherited_from_parent_task"
-            },
-            "estimated_effort_hours": 19.56,
-            "target_unit": "person-hours"
-        },
-        {
-            "task_id": "REQ-101-T002-S04",
-            "parent_task_id": "REQ-101-T002",
-            "task_name": "Verify the assigned relationship for user roles",
+            "task_id": "T001-S06",
+            "parent_task_id": "T001",
+            "task_name": "Test employee accounts creation functionality",
             "item_type": "subtask",
             "required_roles": [
                 "QA Engineer"
             ],
+            "recommended_roles": [],
+            "required_skills": [],
+            "role_skills": [],
+            "features": {
+                "task_type": "testing",
+                "complexity": "medium",
+                "story_points": 5,
+                "dependency_count": 2,
+                "experience_level": "mid",
+                "skill_match": 0.75,
+                "requirement_changes": 0,
+                "acceptance_criteria_count": 1,
+                "uncertainty_level": "medium",
+                "codebase_familiarity": 0.65
+            },
+            "acceptance_criteria": {
+                "criterion_ids": [
+                    "AC-001"
+                ],
+                "source": "inherited_from_parent_task"
+            },
+            "estimated_effort_hours": 16.62,
+            "target_unit": "person-hours"
+        },
+        {
+            "task_id": "T002-S01",
+            "parent_task_id": "T002",
+            "task_name": "Define user role and permission rules",
+            "item_type": "subtask",
+            "required_roles": [
+                "Business Analyst"
+            ],
+            "recommended_roles": [],
+            "required_skills": [],
+            "role_skills": [],
+            "features": {
+                "task_type": "development",
+                "complexity": "medium",
+                "story_points": 5,
+                "dependency_count": 1,
+                "experience_level": "mid",
+                "skill_match": 0.75,
+                "requirement_changes": 0,
+                "acceptance_criteria_count": 1,
+                "uncertainty_level": "medium",
+                "codebase_familiarity": 0.65
+            },
+            "acceptance_criteria": {
+                "criterion_ids": [
+                    "AC-002"
+                ],
+                "source": "inherited_from_parent_task"
+            },
+            "estimated_effort_hours": 19.56,
+            "target_unit": "person-hours"
+        },
+        {
+            "task_id": "T002-S02",
+            "parent_task_id": "T002",
+            "task_name": "Implement user roles assignment logic",
+            "item_type": "subtask",
+            "required_roles": [
+                "Backend Developer"
+            ],
+            "recommended_roles": [],
+            "required_skills": [],
+            "role_skills": [],
+            "features": {
+                "task_type": "development",
+                "complexity": "medium",
+                "story_points": 5,
+                "dependency_count": 1,
+                "experience_level": "mid",
+                "skill_match": 0.75,
+                "requirement_changes": 0,
+                "acceptance_criteria_count": 1,
+                "uncertainty_level": "medium",
+                "codebase_familiarity": 0.65
+            },
+            "acceptance_criteria": {
+                "criterion_ids": [
+                    "AC-002"
+                ],
+                "source": "inherited_from_parent_task"
+            },
+            "estimated_effort_hours": 19.56,
+            "target_unit": "person-hours"
+        },
+        {
+            "task_id": "T002-S03",
+            "parent_task_id": "T002",
+            "task_name": "Store user roles information",
+            "item_type": "subtask",
+            "required_roles": [
+                "Database Developer"
+            ],
+            "recommended_roles": [],
+            "required_skills": [],
+            "role_skills": [],
+            "features": {
+                "task_type": "development",
+                "complexity": "medium",
+                "story_points": 5,
+                "dependency_count": 1,
+                "experience_level": "mid",
+                "skill_match": 0.75,
+                "requirement_changes": 0,
+                "acceptance_criteria_count": 1,
+                "uncertainty_level": "medium",
+                "codebase_familiarity": 0.65
+            },
+            "acceptance_criteria": {
+                "criterion_ids": [
+                    "AC-002"
+                ],
+                "source": "inherited_from_parent_task"
+            },
+            "estimated_effort_hours": 19.56,
+            "target_unit": "person-hours"
+        },
+        {
+            "task_id": "T002-S04",
+            "parent_task_id": "T002",
+            "task_name": "Implement role-based access validation",
+            "item_type": "subtask",
+            "required_roles": [
+                "Backend Developer"
+            ],
+            "recommended_roles": [],
+            "required_skills": [],
+            "role_skills": [],
+            "features": {
+                "task_type": "testing",
+                "complexity": "medium",
+                "story_points": 5,
+                "dependency_count": 1,
+                "experience_level": "mid",
+                "skill_match": 0.75,
+                "requirement_changes": 0,
+                "acceptance_criteria_count": 1,
+                "uncertainty_level": "medium",
+                "codebase_familiarity": 0.65
+            },
+            "acceptance_criteria": {
+                "criterion_ids": [
+                    "AC-002"
+                ],
+                "source": "inherited_from_parent_task"
+            },
+            "estimated_effort_hours": 16.34,
+            "target_unit": "person-hours"
+        },
+        {
+            "task_id": "T002-S05",
+            "parent_task_id": "T002",
+            "task_name": "Test user roles assignment functionality",
+            "item_type": "subtask",
+            "required_roles": [
+                "QA Engineer"
+            ],
+            "recommended_roles": [],
+            "required_skills": [],
+            "role_skills": [],
             "features": {
                 "task_type": "testing",
                 "complexity": "medium",
@@ -270,49 +425,95 @@
     ],
     "dependencies": [
         {
-            "predecessor": "REQ-101-T001-S01",
-            "successor": "REQ-101-T001-S02",
+            "predecessor": "T001-S02",
+            "successor": "T001-S03",
             "dependency_type": "FS",
-            "confidence": 1.0,
-            "reason": "Preserved from generated subtask depends_on field.",
-            "inference_method": "existing_generated_dependency",
-            "status": "existing"
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-101"
         },
         {
-            "predecessor": "REQ-101-T001-S02",
-            "successor": "REQ-101-T001-S03",
+            "predecessor": "T001-S03",
+            "successor": "T001-S04",
             "dependency_type": "FS",
-            "confidence": 1.0,
-            "reason": "Preserved from generated subtask depends_on field.",
-            "inference_method": "existing_generated_dependency",
-            "status": "existing"
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-101"
         },
         {
-            "predecessor": "REQ-101-T002-S01",
-            "successor": "REQ-101-T002-S02",
+            "predecessor": "T001-S04",
+            "successor": "T001-S05",
             "dependency_type": "FS",
-            "confidence": 1.0,
-            "reason": "Preserved from generated subtask depends_on field.",
-            "inference_method": "existing_generated_dependency",
-            "status": "existing"
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-101"
         },
         {
-            "predecessor": "REQ-101-T002-S02",
-            "successor": "REQ-101-T002-S03",
+            "predecessor": "T001-S05",
+            "successor": "T001-S06",
             "dependency_type": "FS",
-            "confidence": 1.0,
-            "reason": "Preserved from generated subtask depends_on field.",
-            "inference_method": "existing_generated_dependency",
-            "status": "existing"
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-101"
         },
         {
-            "predecessor": "REQ-101-T002-S03",
-            "successor": "REQ-101-T002-S04",
+            "predecessor": "T001-S01",
+            "successor": "T001-S06",
             "dependency_type": "FS",
-            "confidence": 1.0,
-            "reason": "Preserved from generated subtask depends_on field.",
-            "inference_method": "existing_generated_dependency",
-            "status": "existing"
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-101"
+        },
+        {
+            "predecessor": "T002-S01",
+            "successor": "T002-S02",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-101"
+        },
+        {
+            "predecessor": "T002-S02",
+            "successor": "T002-S03",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-101"
+        },
+        {
+            "predecessor": "T002-S03",
+            "successor": "T002-S04",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-101"
+        },
+        {
+            "predecessor": "T002-S04",
+            "successor": "T002-S05",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-101"
+        },
+        {
+            "predecessor": "T001-S02",
+            "successor": "T002-S01",
+            "dependency_type": "FS",
+            "confidence": 0.88,
+            "reason": "Cross-parent dependency propagated from parent task relationship",
+            "predecessor_parent_id": "T001",
+            "successor_parent_id": "T002",
+            "requirement_id": "REQ-101"
         }
     ],
     "assumptions": {
@@ -328,34 +529,5 @@
         "provisional_defaults_used": true,
         "training_data_type": "synthetic",
         "warnings": []
-    },
-    "v18_summary": {
-        "generated_parent_tasks": 2,
-        "generated_subtasks": 7,
-        "total_quality_evaluated_tasks": 9,
-        "acceptance_criteria_count": 2,
-        "dependency_count": 5,
-        "dependency_review_count": 0,
-        "quality_average_score": 98.33,
-        "dependency_analysis": {
-            "domain": "generic",
-            "work_item_count": 7,
-            "final_dependency_count": 5,
-            "domain_dependencies_added": 0,
-            "human_review_count": 0,
-            "execution_level_count": 4,
-            "resource_evaluation": "not_provided",
-            "valid_dependency_graph": true
-        },
-        "quality_analysis": {
-            "total_tasks": 9,
-            "tasks_passing_quality": 8,
-            "tasks_requiring_review": 1,
-            "total_acceptance_criteria": 2,
-            "confirmed_coverage_percentage": 0.0,
-            "potential_duplicate_pairs": 0
-        },
-        "v16_evaluation_preserved": true,
-        "v18_evaluation_completed": true
     }
 }

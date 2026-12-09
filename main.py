@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from pm_approval_workflow import save_for_pm_review
 from nlp.task_decomposer import generate_tasks
 from nlp.dependency_extractor import extract_dependencies
 from nlp.role_recommender import recommend_roles_for_tasks
@@ -157,6 +158,11 @@ def generate_backlog(requirement):
     output_file.write_text(
         json.dumps(final_output, indent=4, ensure_ascii=False),
         encoding="utf-8"
+    )
+    save_for_pm_review(
+        requirement_id=req_id,
+        phase="tasks",
+        generated_data=final_output
     )
     return final_output
 

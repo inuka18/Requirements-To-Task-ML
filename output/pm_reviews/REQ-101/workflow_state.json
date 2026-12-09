@@ -1,0 +1,56 @@
+{
+    "requirement_id": "REQ-101",
+    "phases": {
+        "tasks": {
+            "status": "APPROVED",
+            "review_file": "output\\pm_reviews\\REQ-101\\01_pm_review_tasks.json",
+            "approved_file": "output\\pm_reviews\\REQ-101\\01_approved_tasks.json",
+            "revision_number": 1,
+            "created_at": "2026-12-06T05:41:32.855496+00:00",
+            "approved_by": "Project Manager",
+            "approved_at": "2026-12-06T05:41:58.667295+00:00"
+        },
+        "duration": {
+            "status": "APPROVED",
+            "review_file": "output\\pm_reviews\\REQ-101\\02_pm_review_duration.json",
+            "approved_file": "output\\pm_reviews\\REQ-101\\02_approved_duration.json",
+            "revision_number": 2,
+            "created_at": "2026-12-06T16:40:55.938843+00:00",
+            "previous_approval": {
+                "revision_number": 1,
+                "approved_file": "02_approved_duration_revision_1.json",
+                "approved_by": "Project Manager",
+                "approved_at": "2026-12-06T16:44:08.999397+00:00"
+            },
+            "reopened_at": "2026-12-07T16:18:35.556193+00:00",
+            "approved_by": "Project Manager",
+            "approved_at": "2026-12-07T16:19:33.099459+00:00"
+        }
+    },
+    "approval_history": [
+        {
+            "phase": "tasks",
+            "action": "APPROVED",
+            "approved_by": "Project Manager",
+            "approved_at": "2026-12-06T05:41:58.667295+00:00"
+        },
+        {
+            "phase": "duration",
+            "action": "APPROVED",
+            "approved_by": "Project Manager",
+            "approved_at": "2026-12-06T16:44:08.999397+00:00"
+        },
+        {
+            "phase": "duration",
+            "action": "REOPENED_FOR_REVISION",
+            "revision_number": 2,
+            "reason": "Corrected duration estimates and synchronized totals"
+        },
+        {
+            "phase": "duration",
+            "action": "APPROVED",
+            "approved_by": "Project Manager",
+            "approved_at": "2026-12-07T16:19:33.099459+00:00"
+        }
+    ]
+}

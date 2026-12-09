@@ -68,8 +68,12 @@
   },
   "subtask_role_rules": [
     {
+      "rule_id": "HEALTHCARE_BACKEND_IMPLEMENTATION",
       "keywords": ["implement", "creation", "create", "clinical api", "record creation"],
-      "roles": ["Healthcare Backend Developer"]
+      "roles": ["Healthcare Backend Developer"],
+      "required_skills": ["clinical api", "record creation"],
+      "recommended_experience_level": "mid",
+      "priority": 80
     },
     {
       "keywords": ["validate", "testing", "test", "verify", "workflow testing"],

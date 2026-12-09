@@ -1,0 +1,309 @@
+{
+    "success": true,
+    "pipeline_version": "V18_WITH_DURATION_ML",
+    "requirement_id": "REQ-105",
+    "requirement_description": "The system shall allow managers to approve or reject employee leave requests.",
+    "duration_model": {
+        "model_name": "Gradient Boosting Regressor",
+        "target": "simulated_effort_hours",
+        "target_unit": "person-hours",
+        "dataset_size": 5000,
+        "training_data_type": "synthetic",
+        "cross_validation": {
+            "folds": 5,
+            "mean_mae": 2.242,
+            "mae_std": 0.084,
+            "mean_r2": 0.9538,
+            "r2_std": 0.0022
+        },
+        "features": [
+            "task_type",
+            "complexity",
+            "story_points",
+            "dependency_count",
+            "experience_level",
+            "skill_match",
+            "requirement_changes",
+            "acceptance_criteria_count",
+            "uncertainty_level",
+            "codebase_familiarity"
+        ]
+    },
+    "summary": {
+        "parent_task_count": 2,
+        "executable_task_count": 6,
+        "dependency_count": 4,
+        "total_estimated_effort_hours": 107.52,
+        "target_unit": "person-hours"
+    },
+    "parent_task_estimates": [
+        {
+            "requirement_id": "REQ-105",
+            "task_id": "T001",
+            "task_name": "Develop employee leave requests approval functionality",
+            "estimated_effort_hours": 53.76,
+            "target_unit": "person-hours",
+            "subtask_count": 3,
+            "subtask_ids": [
+                "T001-S01",
+                "T001-S02",
+                "T001-S03"
+            ],
+            "estimation_method": "sum_of_subtask_estimates"
+        },
+        {
+            "requirement_id": "REQ-105",
+            "task_id": "T002",
+            "task_name": "Develop employee leave requests rejection functionality",
+            "estimated_effort_hours": 53.76,
+            "target_unit": "person-hours",
+            "subtask_count": 3,
+            "subtask_ids": [
+                "T002-S01",
+                "T002-S02",
+                "T002-S03"
+            ],
+            "estimation_method": "sum_of_subtask_estimates"
+        }
+    ],
+    "subtask_estimates": [
+        {
+            "requirement_id": "REQ-105",
+            "task_id": "T001-S01",
+            "parent_task_id": "T001",
+            "task_name": "Implement employee leave requests approval workflow",
+            "item_type": "subtask",
+            "required_roles": [
+                "Backend Developer"
+            ],
+            "recommended_roles": [],
+            "required_skills": [],
+            "role_skills": [],
+            "features": {
+                "task_type": "development",
+                "complexity": "medium",
+                "story_points": 5,
+                "dependency_count": 0,
+                "experience_level": "mid",
+                "skill_match": 0.75,
+                "requirement_changes": 0,
+                "acceptance_criteria_count": 1,
+                "uncertainty_level": "medium",
+                "codebase_familiarity": 0.65
+            },
+            "acceptance_criteria": {
+                "criterion_ids": [],
+                "source": "unmatched_fallback"
+            },
+            "estimated_effort_hours": 19.56,
+            "target_unit": "person-hours"
+        },
+        {
+            "requirement_id": "REQ-105",
+            "task_id": "T001-S02",
+            "parent_task_id": "T001",
+            "task_name": "Develop employee leave requests approval interface",
+            "item_type": "subtask",
+            "required_roles": [
+                "Frontend Developer"
+            ],
+            "recommended_roles": [],
+            "required_skills": [],
+            "role_skills": [],
+            "features": {
+                "task_type": "ui_ux_design",
+                "complexity": "medium",
+                "story_points": 5,
+                "dependency_count": 1,
+                "experience_level": "mid",
+                "skill_match": 0.75,
+                "requirement_changes": 0,
+                "acceptance_criteria_count": 1,
+                "uncertainty_level": "medium",
+                "codebase_familiarity": 0.65
+            },
+            "acceptance_criteria": {
+                "criterion_ids": [],
+                "source": "unmatched_fallback"
+            },
+            "estimated_effort_hours": 17.86,
+            "target_unit": "person-hours"
+        },
+        {
+            "requirement_id": "REQ-105",
+            "task_id": "T001-S03",
+            "parent_task_id": "T001",
+            "task_name": "Test employee leave requests approval functionality",
+            "item_type": "subtask",
+            "required_roles": [
+                "QA Engineer"
+            ],
+            "recommended_roles": [],
+            "required_skills": [],
+            "role_skills": [],
+            "features": {
+                "task_type": "testing",
+                "complexity": "medium",
+                "story_points": 5,
+                "dependency_count": 1,
+                "experience_level": "mid",
+                "skill_match": 0.75,
+                "requirement_changes": 0,
+                "acceptance_criteria_count": 1,
+                "uncertainty_level": "medium",
+                "codebase_familiarity": 0.65
+            },
+            "acceptance_criteria": {
+                "criterion_ids": [],
+                "source": "unmatched_fallback"
+            },
+            "estimated_effort_hours": 16.34,
+            "target_unit": "person-hours"
+        },
+        {
+            "requirement_id": "REQ-105",
+            "task_id": "T002-S01",
+            "parent_task_id": "T002",
+            "task_name": "Implement employee leave requests rejection workflow",
+            "item_type": "subtask",
+            "required_roles": [
+                "Backend Developer"
+            ],
+            "recommended_roles": [],
+            "required_skills": [],
+            "role_skills": [],
+            "features": {
+                "task_type": "development",
+                "complexity": "medium",
+                "story_points": 5,
+                "dependency_count": 0,
+                "experience_level": "mid",
+                "skill_match": 0.75,
+                "requirement_changes": 0,
+                "acceptance_criteria_count": 1,
+                "uncertainty_level": "medium",
+                "codebase_familiarity": 0.65
+            },
+            "acceptance_criteria": {
+                "criterion_ids": [],
+                "source": "unmatched_fallback"
+            },
+            "estimated_effort_hours": 19.56,
+            "target_unit": "person-hours"
+        },
+        {
+            "requirement_id": "REQ-105",
+            "task_id": "T002-S02",
+            "parent_task_id": "T002",
+            "task_name": "Develop employee leave requests rejection interface",
+            "item_type": "subtask",
+            "required_roles": [
+                "Frontend Developer"
+            ],
+            "recommended_roles": [],
+            "required_skills": [],
+            "role_skills": [],
+            "features": {
+                "task_type": "ui_ux_design",
+                "complexity": "medium",
+                "story_points": 5,
+                "dependency_count": 1,
+                "experience_level": "mid",
+                "skill_match": 0.75,
+                "requirement_changes": 0,
+                "acceptance_criteria_count": 1,
+                "uncertainty_level": "medium",
+                "codebase_familiarity": 0.65
+            },
+            "acceptance_criteria": {
+                "criterion_ids": [],
+                "source": "unmatched_fallback"
+            },
+            "estimated_effort_hours": 17.86,
+            "target_unit": "person-hours"
+        },
+        {
+            "requirement_id": "REQ-105",
+            "task_id": "T002-S03",
+            "parent_task_id": "T002",
+            "task_name": "Test employee leave requests rejection functionality",
+            "item_type": "subtask",
+            "required_roles": [
+                "QA Engineer"
+            ],
+            "recommended_roles": [],
+            "required_skills": [],
+            "role_skills": [],
+            "features": {
+                "task_type": "testing",
+                "complexity": "medium",
+                "story_points": 5,
+                "dependency_count": 1,
+                "experience_level": "mid",
+                "skill_match": 0.75,
+                "requirement_changes": 0,
+                "acceptance_criteria_count": 1,
+                "uncertainty_level": "medium",
+                "codebase_familiarity": 0.65
+            },
+            "acceptance_criteria": {
+                "criterion_ids": [],
+                "source": "unmatched_fallback"
+            },
+            "estimated_effort_hours": 16.34,
+            "target_unit": "person-hours"
+        }
+    ],
+    "dependencies": [
+        {
+            "predecessor": "T001-S01",
+            "successor": "T001-S02",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-105"
+        },
+        {
+            "predecessor": "T001-S02",
+            "successor": "T001-S03",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-105"
+        },
+        {
+            "predecessor": "T002-S01",
+            "successor": "T002-S02",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-105"
+        },
+        {
+            "predecessor": "T002-S02",
+            "successor": "T002-S03",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-105"
+        }
+    ],
+    "assumptions": {
+        "default_features": {
+            "complexity": "medium",
+            "story_points": 5,
+            "experience_level": "mid",
+            "skill_match": 0.75,
+            "requirement_changes": 0,
+            "uncertainty_level": "medium",
+            "codebase_familiarity": 0.65
+        },
+        "provisional_defaults_used": true,
+        "training_data_type": "synthetic",
+        "warnings": []
+    }
+}

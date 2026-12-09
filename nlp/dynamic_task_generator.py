@@ -465,29 +465,35 @@ def match_acceptance_criteria_records(action, objects, criteria):
 
 def recommend_subtask_roles(stage, target, domain_profile):
     """
-    Recommend roles using configurable domain rules.
+    Recommend roles and skills using configurable domain-profile rules.
 
-    Returns:
-        roles: Recommended roles
-        explanation: Evidence supporting recommendations
-        status: recommended or requires_review
+    Backward compatible with existing generic and healthcare rules.
     """
 
+    empty_result = {
+        "roles": [],
+        "required_skills": [],
+        "role_skills": [],
+        "matched_rule_id": None,
+        "explanation": [],
+        "status": "requires_review"
+    }
+
     if not isinstance(domain_profile, dict):
-        return {
-            "roles": [],
-            "explanation": [],
-            "status": "requires_review"
-        }
+        return empty_result
 
     rules = domain_profile.get("subtask_role_rules", [])
+    role_definitions = domain_profile.get("roles", [])
 
     if not isinstance(rules, list):
         rules = []
 
-    available_roles = {
-        role.get("name")
-        for role in domain_profile.get("roles", [])
+    if not isinstance(role_definitions, list):
+        role_definitions = []
+
+    role_map = {
+        role["name"]: role
+        for role in role_definitions
         if isinstance(role, dict) and role.get("name")
     }
 
@@ -517,7 +523,7 @@ def recommend_subtask_roles(stage, target, domain_profile):
 
         valid_roles = [
             role for role in configured_roles
-            if role in available_roles
+            if isinstance(role, str) and role in role_map
         ]
 
         if not valid_roles:
@@ -532,7 +538,6 @@ def recommend_subtask_roles(stage, target, domain_profile):
             if not keyword:
                 continue
 
-            # Match complete words or phrases only.
             pattern = (
                 r"(?<!\w)"
                 + re.escape(keyword)
@@ -545,27 +550,29 @@ def recommend_subtask_roles(stage, target, domain_profile):
         if not matched_keywords:
             continue
 
+        priority = rule.get("priority", 0)
+
+        if not isinstance(priority, (int, float)):
+            priority = 0
+
         matched_rules.append({
             "roles": valid_roles,
-            "rule_id": rule.get("rule_id", f"RULE_{index + 1}"),
-            "matched_keywords": matched_keywords,
-            "priority": (
-                rule.get("priority", 0)
-                if isinstance(rule.get("priority", 0), (int, float))
-                else 0
+            "rule_id": rule.get(
+                "rule_id", f"RULE_{index + 1}"
             ),
+            "matched_keywords": matched_keywords,
+            "priority": priority,
             "specificity": max(
                 len(keyword) for keyword in matched_keywords
             ),
-            "rule_index": index
+            "rule_index": index,
+            "required_skills": rule.get(
+                "required_skills", []
+            ),
         })
 
     if not matched_rules:
-        return {
-            "roles": [],
-            "explanation": [],
-            "status": "requires_review"
-        }
+        return empty_result
 
     # Select the highest-priority rule, then the most specific match.
     best_rule = max(
@@ -576,6 +583,34 @@ def recommend_subtask_roles(stage, target, domain_profile):
             -item["rule_index"]
         )
     )
+
+    required_skills = best_rule["required_skills"]
+
+    if isinstance(required_skills, str):
+        required_skills = [required_skills]
+
+    if not isinstance(required_skills, list):
+        required_skills = []
+
+    required_skills = list(dict.fromkeys(
+        str(skill).strip()
+        for skill in required_skills
+        if str(skill).strip()
+    ))
+
+    role_skills = []
+
+    for role in best_rule["roles"]:
+        configured_skills = role_map[role].get("skills", [])
+
+        if isinstance(configured_skills, list):
+            role_skills.extend(configured_skills)
+
+    role_skills = list(dict.fromkeys(
+        str(skill).strip()
+        for skill in role_skills
+        if str(skill).strip()
+    ))
 
     explanation = [
         {
@@ -593,6 +628,9 @@ def recommend_subtask_roles(stage, target, domain_profile):
 
     return {
         "roles": best_rule["roles"],
+        "required_skills": required_skills,
+        "role_skills": role_skills,
+        "matched_rule_id": best_rule["rule_id"],
         "explanation": explanation,
         "status": "recommended"
     }
@@ -635,41 +673,52 @@ def generate_subtasks(
     subtasks = []
 
     for index, stage in enumerate(stages, start=1):
-
         subtask_id = f"{parent_id}-S{index:02d}"
 
-        # V19.3: Recommend roles for this individual subtask.
+        # Recommend roles for this individual subtask.
         role_result = recommend_subtask_roles(
             stage,
             target,
             domain_profile
         )
-        recommended_roles = role_result["roles"]
+        recommended_roles = role_result.get("roles", [])
+
+        # Get role-related information from the recommendation result.
+        required_skills = role_result.get("required_skills", [])
+        role_skills = role_result.get("role_skills", [])
 
         subtasks.append({
             "subtask_id": subtask_id,
             "subtask_name": f"{stage} for {target}",
-            "description": (
-                f"{stage} related to {target}."
-            ),
+            "description": f"{stage} related to {target}.",
             "sequence": index,
 
-            # V19.3 role recommendations.
+            # Resource role recommendations
             "required_roles": recommended_roles,
             "recommended_roles": recommended_roles,
-            "role_recommendation_status": role_result["status"],
-            "role_recommendation_explanation": role_result["explanation"],
+            "required_skills": required_skills,
+            "role_skills": role_skills,
 
-            # Preserve existing dependency structure.
+            "role_recommendation_status": role_result.get(
+                "status", "needs_review"
+            ),
+            "role_recommendation_explanation": role_result.get(
+                "explanation", ""
+            ),
+
+            # Dependencies
             "depends_on": (
                 [f"{parent_id}-S{index - 1:02d}"]
                 if index > 1 else []
             ),
 
-            # Preserve existing acceptance criteria.
+            # Acceptance criteria
             "acceptance_criteria": (
                 criteria if index == len(stages) else []
-            )
+            ),
+
+            # Duration estimation will populate this later.
+            "estimated_effort_hours": None
         })
 
     return subtasks

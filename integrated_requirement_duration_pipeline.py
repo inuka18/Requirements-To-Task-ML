@@ -1,4 +1,4 @@
-
+﻿
 import json
 import joblib
 import pandas as pd
@@ -6,6 +6,11 @@ import re
 
 from pathlib import Path
 from collections import Counter
+
+from pm_approval_workflow import (
+    get_approved_data,
+    save_for_pm_review
+)
 
 from nlp.requirements_to_tasks_pipeline_v18 import (
     run_requirements_to_tasks_pipeline
@@ -416,6 +421,7 @@ def run_duration_estimation_pipeline(
     feature_defaults=None,
     task_feature_overrides=None,
     save_output=True,
+    create_pm_review=True,
 ):
     """
     V18 Requirements-to-Tasks
@@ -434,6 +440,16 @@ def run_duration_estimation_pipeline(
     task_feature_overrides = task_feature_overrides or {}
 
     warnings = []
+
+    # -----------------------------------------------------
+    # GET REQUIREMENT ID
+    # -----------------------------------------------------
+    requirement_id = requirement.get("requirement_id")
+
+    if not requirement_id:
+        raise ValueError(
+            "Requirement must contain a valid requirement_id."
+        )
 
     # -----------------------------------------------------
     # STAGE 1: LOAD TRAINED MODEL AND METADATA
@@ -456,117 +472,80 @@ def run_duration_estimation_pipeline(
 
     model_features = metadata["features"]
 
-    # -----------------------------------------------------
-    # STAGE 2: RUN EXISTING V18 PIPELINE
-    # -----------------------------------------------------
+    # ============================================================
+    # STAGE 2: LOAD PM-APPROVED TASKS
+    # ============================================================
 
-    pipeline_result = run_requirements_to_tasks_pipeline(
-        requirement=requirement,
-        project_config=project_config,
-        domain_id=project_config.get("domain_id"),
-        min_confidence=project_config.get(
-            "min_confidence", 0.80
-        ),
-        resource_capacity=project_config.get(
-            "resource_capacity"
-        ),
-        quality_config=project_config.get(
-            "quality_config"
-        ),
+    # Do not generate tasks again.
+    # Use the tasks already approved by the Project Manager.
+    approved_tasks_data = get_approved_data(
+        requirement_id,
+        "tasks"
     )
 
-    if not pipeline_result.get("success"):
-        return {
-            "success": False,
-            "stopped_at": "V18_REQUIREMENTS_TO_TASKS",
-            "reason": pipeline_result.get(
-                "reason",
-                "V18 pipeline failed."
-            ),
-            "v18_result": pipeline_result,
-        }
+    # Read approved parent tasks and subtasks.
+    parent_tasks = approved_tasks_data.get("parent_tasks", [])
+    approved_subtasks = approved_tasks_data.get("subtasks", [])
 
-    generator_result = pipeline_result.get("generator", {})
+    # Group the flat subtasks under their parent tasks.
+    parent_to_subtasks = {
+        get_item_id(parent): []
+        for parent in parent_tasks
+    }
 
-    generated_tasks = generator_result.get(
-        "generated_tasks", []
-    )
+    for subtask in approved_subtasks:
+        parent_id = subtask.get("parent_task_id")
 
-    if not generated_tasks:
-        return {
-            "success": False,
-            "stopped_at": "TASK_EXTRACTION",
-            "reason": "V18 did not generate any parent tasks.",
-            "v18_result": pipeline_result,
-        }
+        if parent_id in parent_to_subtasks:
+            parent_to_subtasks[parent_id].append(subtask)
 
-    # -----------------------------------------------------
-    # STAGE 3: EXTRACT PARENT TASKS AND SUBTASKS
-    # -----------------------------------------------------
+    # Rebuild the nested structure expected by the existing
+    # duration estimation logic.
+    generated_tasks = []
 
-    parent_tasks = []
-    executable_tasks = []
-    parent_to_subtasks = {}
-
-    for original_parent in generated_tasks:
-        parent = dict(original_parent)
-
-        nested_subtasks = parent.get("subtasks", []) or []
-
+    for parent in parent_tasks:
+        parent_copy = dict(parent)
         parent_id = get_item_id(parent)
 
-        if not parent_id:
-            warnings.append(
-                "A generated parent task without an ID was skipped."
-            )
-            continue
+        parent_copy["subtasks"] = parent_to_subtasks.get(
+            parent_id, []
+        )
 
-        parent["task_id"] = parent_id
+        generated_tasks.append(parent_copy)
 
-        parent_to_subtasks[parent_id] = []
+    # Prepare executable tasks.
+    # If a parent has no subtasks, estimate the parent directly.
+    executable_tasks = []
 
-        parent_tasks.append(parent)
+    for parent in generated_tasks:
+        subtasks = parent.get("subtasks", [])
 
-        if nested_subtasks:
-            for original_subtask in nested_subtasks:
-                subtask = dict(original_subtask)
-
-                subtask_id = get_item_id(subtask)
-
-                if not subtask_id:
-                    warnings.append(
-                        f"Subtask under {parent_id} has no ID "
-                        "and was skipped."
-                    )
-                    continue
-
-                subtask["task_id"] = subtask_id
-                subtask["parent_task_id"] = parent_id
-
-                executable_tasks.append(subtask)
-                parent_to_subtasks[parent_id].append(subtask_id)
-
+        if subtasks:
+            executable_tasks.extend(subtasks)
         else:
-            # If a parent has no generated subtasks, estimate
-            # that parent as the executable item.
-            parent["parent_task_id"] = None
             executable_tasks.append(parent)
 
-    if not executable_tasks:
-        return {
-            "success": False,
-            "stopped_at": "EXECUTABLE_TASK_EXTRACTION",
-            "reason": "No executable tasks were available.",
-            "v18_result": pipeline_result,
-        }
-
-    # -----------------------------------------------------
-    # STAGE 4: COUNT V18 DEPENDENCIES
-    # -----------------------------------------------------
-
-    dependency_edges = pipeline_result.get(
-        "final_dependencies", []
+    # Use the dependencies approved by the PM.
+    dependency_edges = approved_tasks_data.get(
+        "dependencies",
+        []
     )
+
+    if not dependency_edges:
+        dependency_edges = approved_tasks_data.get(
+            "within_parent_dependencies",
+            []
+        )
+
+    print("\nPM-approved tasks loaded successfully.")
+    print(f"Parent tasks: {len(parent_tasks)}")
+    print(f"Approved subtasks: {len(approved_subtasks)}")
+    print(f"Executable tasks for estimation: {len(executable_tasks)}")
+    print(f"Approved dependency edges: {len(dependency_edges)}")
+
+    # -----------------------------------------------------
+    # STAGE 4: COUNT APPROVED DEPENDENCIES
+    # -----------------------------------------------------
 
     dependency_counts = Counter()
 
@@ -638,6 +617,9 @@ def run_duration_estimation_pipeline(
                 else "standalone_task"
             ),
             "required_roles": task.get("required_roles", []),
+            "recommended_roles": task.get("recommended_roles", []),
+            "required_skills": task.get("required_skills", []),
+            "role_skills": task.get("role_skills", []),
             "features": feature_row,
             "acceptance_criteria": {
                 "criterion_ids": criteria_result["criterion_ids"],
@@ -665,6 +647,7 @@ def run_duration_estimation_pipeline(
         predicted_hours = max(0.0, float(prediction))
 
         subtask_estimates.append({
+            "requirement_id": requirement_id,
             **information,
             "estimated_effort_hours": round(
                 predicted_hours, 2
@@ -686,13 +669,16 @@ def run_duration_estimation_pipeline(
     for parent in parent_tasks:
         parent_id = get_item_id(parent)
 
-        child_ids = parent_to_subtasks.get(parent_id, [])
+        child_tasks = parent_to_subtasks.get(parent_id, [])
 
         child_estimates = [
-            estimates_by_id[child_id]
-            for child_id in child_ids
-            if child_id in estimates_by_id
+            estimates_by_id[get_item_id(child)]
+            for child in child_tasks
+            if get_item_id(child) in estimates_by_id
         ]
+
+        if not child_estimates and parent_id in estimates_by_id:
+            child_estimates = [estimates_by_id[parent_id]]
 
         total_hours = sum(
             item["estimated_effort_hours"]
@@ -700,6 +686,7 @@ def run_duration_estimation_pipeline(
         )
 
         parent_estimates.append({
+            "requirement_id": requirement_id,
             "task_id": parent_id,
             "task_name": parent.get(
                 "task_name",
@@ -769,7 +756,6 @@ def run_duration_estimation_pipeline(
             "warnings": warnings,
         },
 
-        "v18_summary": pipeline_result.get("summary", {}),
     }
 
     # -----------------------------------------------------
@@ -808,6 +794,19 @@ def run_duration_estimation_pipeline(
             )
 
         result["output_file"] = str(output_path)
+
+    # -----------------------------------------------------
+    # STAGE 10: SAVE DURATION RESULTS FOR PM REVIEW
+    # -----------------------------------------------------
+    if create_pm_review:
+        save_for_pm_review(
+            requirement_id,
+            "duration",
+            result
+        )
+        print("\nDuration estimates saved for PM review.")
+    else:
+        print("\nIndividual PM review creation skipped.")
 
     return result
 
@@ -894,3 +893,5 @@ if __name__ == "__main__":
             print("-", warning)
 
         print("\nSaved output:", result.get("output_file"))
+
+

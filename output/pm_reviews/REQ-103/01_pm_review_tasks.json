@@ -1,0 +1,621 @@
+{
+    "requirement_id": "REQ-103",
+    "requirement_classification": {
+        "category": "functional",
+        "scores": {
+            "security": 0,
+            "performance": 0,
+            "availability": 0,
+            "usability": 0,
+            "integration": 0,
+            "data": 0,
+            "functional": 2
+        },
+        "matched_categories": [
+            "functional"
+        ],
+        "subcategory": "crud"
+    },
+    "nlp_analysis": {
+        "sentences": [
+            "The system shall allow customers to upload profile pictures and update their personal information.."
+        ],
+        "noun_phrases": [
+            "The system",
+            "customers",
+            "profile pictures",
+            "their personal information"
+        ],
+        "actions": [
+            {
+                "action": "upload",
+                "original_action": "upload",
+                "objects": [
+                    "profile pictures"
+                ],
+                "is_passive": false,
+                "dependency": "ccomp",
+                "sentence": "The system shall allow customers to upload profile pictures and update their personal information.."
+            },
+            {
+                "action": "update",
+                "original_action": "update",
+                "objects": [
+                    "their personal information"
+                ],
+                "is_passive": false,
+                "dependency": "conj",
+                "sentence": "The system shall allow customers to upload profile pictures and update their personal information.."
+            }
+        ]
+    },
+    "parent_tasks": [
+        {
+            "task_id": "T001",
+            "requirement_id": "REQ-103",
+            "task_name": "Implement profile pictures upload functionality",
+            "description": "Implement the functionality to upload profile pictures.",
+            "required_roles": [
+                "Backend Developer"
+            ],
+            "priority": "Medium",
+            "source_sentence": "The system shall allow customers to upload profile pictures and update their personal information..",
+            "source_action": "upload",
+            "is_passive": false,
+            "status": "Pending Review",
+            "role_recommendation": {
+                "recommended_roles": [
+                    "Backend Developer"
+                ],
+                "recommendation_method": "default_fallback",
+                "explanation": "No matching role keywords found. Manual review recommended."
+            }
+        },
+        {
+            "task_id": "T002",
+            "requirement_id": "REQ-103",
+            "task_name": "Develop personal information update functionality",
+            "description": "Implement the functionality to update personal information.",
+            "required_roles": [
+                "Frontend Developer"
+            ],
+            "priority": "Medium",
+            "source_sentence": "The system shall allow customers to upload profile pictures and update their personal information..",
+            "source_action": "update",
+            "is_passive": false,
+            "status": "Pending Review",
+            "role_recommendation": {
+                "recommended_roles": [
+                    "Frontend Developer"
+                ],
+                "recommendation_method": "keyword_based",
+                "explanation": [
+                    {
+                        "role": "Frontend Developer",
+                        "matched_keywords": [
+                            "form"
+                        ]
+                    }
+                ]
+            }
+        }
+    ],
+    "subtasks": [
+        {
+            "task_id": "T001-S01",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-103",
+            "task_name": "Design profile pictures upload interface",
+            "description": "Complete the activity: Design profile pictures upload interface.",
+            "required_roles": [
+                "UI/UX Designer"
+            ],
+            "priority": "Medium",
+            "source_action": "upload",
+            "source_sentence": "The system shall allow customers to upload profile pictures and update their personal information..",
+            "identified_context": "image",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [],
+            "status": "Pending Review"
+        },
+        {
+            "task_id": "T001-S02",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-103",
+            "task_name": "Implement profile pictures upload API",
+            "description": "Complete the activity: Implement profile pictures upload API.",
+            "required_roles": [
+                "Backend Developer"
+            ],
+            "priority": "Medium",
+            "source_action": "upload",
+            "source_sentence": "The system shall allow customers to upload profile pictures and update their personal information..",
+            "identified_context": "image",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [],
+            "status": "Pending Review"
+        },
+        {
+            "task_id": "T001-S03",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-103",
+            "task_name": "Validate image format, size and dimensions",
+            "description": "Complete the activity: Validate image format, size and dimensions.",
+            "required_roles": [
+                "Backend Developer"
+            ],
+            "priority": "Medium",
+            "source_action": "upload",
+            "source_sentence": "The system shall allow customers to upload profile pictures and update their personal information..",
+            "identified_context": "image",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [
+                "T001-S02"
+            ],
+            "status": "Pending Review"
+        },
+        {
+            "task_id": "T001-S04",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-103",
+            "task_name": "Store uploaded profile pictures in cloud storage",
+            "description": "Complete the activity: Store uploaded profile pictures in cloud storage.",
+            "required_roles": [
+                "DevOps Engineer"
+            ],
+            "priority": "Medium",
+            "source_action": "upload",
+            "source_sentence": "The system shall allow customers to upload profile pictures and update their personal information..",
+            "identified_context": "image",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [
+                "T001-S03"
+            ],
+            "status": "Pending Review"
+        },
+        {
+            "task_id": "T001-S05",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-103",
+            "task_name": "Generate and display profile pictures preview",
+            "description": "Complete the activity: Generate and display profile pictures preview.",
+            "required_roles": [
+                "Frontend Developer"
+            ],
+            "priority": "Medium",
+            "source_action": "upload",
+            "source_sentence": "The system shall allow customers to upload profile pictures and update their personal information..",
+            "identified_context": "image",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [
+                "T001-S04",
+                "T001-S01"
+            ],
+            "status": "Pending Review"
+        },
+        {
+            "task_id": "T001-S06",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-103",
+            "task_name": "Test profile pictures upload functionality",
+            "description": "Complete the activity: Test profile pictures upload functionality.",
+            "required_roles": [
+                "QA Engineer"
+            ],
+            "priority": "Medium",
+            "source_action": "upload",
+            "source_sentence": "The system shall allow customers to upload profile pictures and update their personal information..",
+            "identified_context": "image",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [
+                "T001-S05"
+            ],
+            "status": "Pending Review"
+        },
+        {
+            "task_id": "T002-S01",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-103",
+            "task_name": "Design personal information editing interface",
+            "description": "Complete the activity: Design personal information editing interface.",
+            "required_roles": [
+                "UI/UX Designer"
+            ],
+            "priority": "Medium",
+            "source_action": "update",
+            "source_sentence": "The system shall allow customers to upload profile pictures and update their personal information..",
+            "identified_context": "personal_information",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [],
+            "status": "Pending Review"
+        },
+        {
+            "task_id": "T002-S02",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-103",
+            "task_name": "Implement personal information update API",
+            "description": "Complete the activity: Implement personal information update API.",
+            "required_roles": [
+                "Backend Developer"
+            ],
+            "priority": "Medium",
+            "source_action": "update",
+            "source_sentence": "The system shall allow customers to upload profile pictures and update their personal information..",
+            "identified_context": "personal_information",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [],
+            "status": "Pending Review"
+        },
+        {
+            "task_id": "T002-S03",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-103",
+            "task_name": "Validate updated information fields",
+            "description": "Complete the activity: Validate updated information fields.",
+            "required_roles": [
+                "Backend Developer"
+            ],
+            "priority": "Medium",
+            "source_action": "update",
+            "source_sentence": "The system shall allow customers to upload profile pictures and update their personal information..",
+            "identified_context": "personal_information",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [
+                "T002-S02"
+            ],
+            "status": "Pending Review"
+        },
+        {
+            "task_id": "T002-S04",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-103",
+            "task_name": "Update personal information",
+            "description": "Complete the activity: Update personal information.",
+            "required_roles": [
+                "Database Developer"
+            ],
+            "priority": "Medium",
+            "source_action": "update",
+            "source_sentence": "The system shall allow customers to upload profile pictures and update their personal information..",
+            "identified_context": "personal_information",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [
+                "T002-S03"
+            ],
+            "status": "Pending Review"
+        },
+        {
+            "task_id": "T002-S05",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-103",
+            "task_name": "Display updated personal information",
+            "description": "Complete the activity: Display updated personal information.",
+            "required_roles": [
+                "Frontend Developer"
+            ],
+            "priority": "Medium",
+            "source_action": "update",
+            "source_sentence": "The system shall allow customers to upload profile pictures and update their personal information..",
+            "identified_context": "personal_information",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [
+                "T002-S04",
+                "T002-S01"
+            ],
+            "status": "Pending Review"
+        },
+        {
+            "task_id": "T002-S06",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-103",
+            "task_name": "Test personal information update functionality",
+            "description": "Complete the activity: Test personal information update functionality.",
+            "required_roles": [
+                "QA Engineer"
+            ],
+            "priority": "Medium",
+            "source_action": "update",
+            "source_sentence": "The system shall allow customers to upload profile pictures and update their personal information..",
+            "identified_context": "personal_information",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [
+                "T002-S05"
+            ],
+            "status": "Pending Review"
+        }
+    ],
+    "parent_dependencies": [],
+    "parent_execution_plan": {
+        "success": true,
+        "validation": {
+            "is_valid": true,
+            "error": null,
+            "circular_dependencies": []
+        },
+        "updated_subtasks": [
+            {
+                "task_id": "T001",
+                "requirement_id": "REQ-103",
+                "task_name": "Implement profile pictures upload functionality",
+                "description": "Implement the functionality to upload profile pictures.",
+                "required_roles": [
+                    "Backend Developer"
+                ],
+                "priority": "Medium",
+                "source_sentence": "The system shall allow customers to upload profile pictures and update their personal information..",
+                "source_action": "upload",
+                "is_passive": false,
+                "status": "Pending Review",
+                "role_recommendation": {
+                    "recommended_roles": [
+                        "Backend Developer"
+                    ],
+                    "recommendation_method": "default_fallback",
+                    "explanation": "No matching role keywords found. Manual review recommended."
+                },
+                "depends_on": []
+            },
+            {
+                "task_id": "T002",
+                "requirement_id": "REQ-103",
+                "task_name": "Develop personal information update functionality",
+                "description": "Implement the functionality to update personal information.",
+                "required_roles": [
+                    "Frontend Developer"
+                ],
+                "priority": "Medium",
+                "source_sentence": "The system shall allow customers to upload profile pictures and update their personal information..",
+                "source_action": "update",
+                "is_passive": false,
+                "status": "Pending Review",
+                "role_recommendation": {
+                    "recommended_roles": [
+                        "Frontend Developer"
+                    ],
+                    "recommendation_method": "keyword_based",
+                    "explanation": [
+                        {
+                            "role": "Frontend Developer",
+                            "matched_keywords": [
+                                "form"
+                            ]
+                        }
+                    ]
+                },
+                "depends_on": []
+            }
+        ],
+        "initial_ready_tasks": [
+            "T001",
+            "T002"
+        ],
+        "execution_order": [
+            "T001",
+            "T002"
+        ],
+        "sequential_dependencies": [],
+        "independent_task_pairs": [
+            {
+                "task_a": "T001",
+                "task_b": "T002"
+            }
+        ],
+        "execution_levels": {
+            "0": [
+                "T001",
+                "T002"
+            ]
+        },
+        "parallel_candidates": {
+            "0": [
+                "T001",
+                "T002"
+            ]
+        },
+        "execution_status": {
+            "ready_tasks": [
+                "T001",
+                "T002"
+            ],
+            "blocked_tasks": [],
+            "previously_ready_tasks": [
+                "T001",
+                "T002"
+            ],
+            "newly_ready_tasks": [],
+            "currently_ready_tasks": [
+                "T001",
+                "T002"
+            ]
+        }
+    },
+    "within_parent_dependencies": [
+        {
+            "predecessor": "T001-S02",
+            "successor": "T001-S03",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-103"
+        },
+        {
+            "predecessor": "T001-S03",
+            "successor": "T001-S04",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-103"
+        },
+        {
+            "predecessor": "T001-S04",
+            "successor": "T001-S05",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-103"
+        },
+        {
+            "predecessor": "T001-S01",
+            "successor": "T001-S05",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-103"
+        },
+        {
+            "predecessor": "T001-S05",
+            "successor": "T001-S06",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-103"
+        },
+        {
+            "predecessor": "T002-S02",
+            "successor": "T002-S03",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-103"
+        },
+        {
+            "predecessor": "T002-S03",
+            "successor": "T002-S04",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-103"
+        },
+        {
+            "predecessor": "T002-S04",
+            "successor": "T002-S05",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-103"
+        },
+        {
+            "predecessor": "T002-S01",
+            "successor": "T002-S05",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-103"
+        },
+        {
+            "predecessor": "T002-S05",
+            "successor": "T002-S06",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-103"
+        }
+    ],
+    "dependencies": [
+        {
+            "predecessor": "T001-S02",
+            "successor": "T001-S03",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-103"
+        },
+        {
+            "predecessor": "T001-S03",
+            "successor": "T001-S04",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-103"
+        },
+        {
+            "predecessor": "T001-S04",
+            "successor": "T001-S05",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-103"
+        },
+        {
+            "predecessor": "T001-S01",
+            "successor": "T001-S05",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-103"
+        },
+        {
+            "predecessor": "T001-S05",
+            "successor": "T001-S06",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-103"
+        },
+        {
+            "predecessor": "T002-S02",
+            "successor": "T002-S03",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-103"
+        },
+        {
+            "predecessor": "T002-S03",
+            "successor": "T002-S04",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-103"
+        },
+        {
+            "predecessor": "T002-S04",
+            "successor": "T002-S05",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-103"
+        },
+        {
+            "predecessor": "T002-S01",
+            "successor": "T002-S05",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-103"
+        },
+        {
+            "predecessor": "T002-S05",
+            "successor": "T002-S06",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-103"
+        }
+    ],
+    "dependency_validation": {
+        "is_valid_dag": true,
+        "invalid_dependencies": [],
+        "circular_dependencies": []
+    }
+}

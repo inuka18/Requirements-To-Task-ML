@@ -1,0 +1,386 @@
+{
+    "requirement_id": "REQ-105",
+    "requirement_classification": {
+        "category": "functional",
+        "scores": {
+            "security": 0,
+            "performance": 0,
+            "availability": 0,
+            "usability": 0,
+            "integration": 0,
+            "data": 0,
+            "functional": 2
+        },
+        "matched_categories": [
+            "functional"
+        ],
+        "subcategory": null
+    },
+    "nlp_analysis": {
+        "sentences": [
+            "The system shall allow managers to approve or reject employee leave requests.."
+        ],
+        "noun_phrases": [
+            "The system",
+            "managers",
+            "employee leave requests"
+        ],
+        "actions": [
+            {
+                "action": "approve",
+                "original_action": "approve",
+                "objects": [
+                    "employee leave requests"
+                ],
+                "is_passive": false,
+                "dependency": "ccomp",
+                "sentence": "The system shall allow managers to approve or reject employee leave requests.."
+            },
+            {
+                "action": "reject",
+                "original_action": "reject",
+                "objects": [
+                    "employee leave requests"
+                ],
+                "is_passive": false,
+                "dependency": "conj",
+                "sentence": "The system shall allow managers to approve or reject employee leave requests.."
+            }
+        ]
+    },
+    "parent_tasks": [
+        {
+            "task_id": "T001",
+            "requirement_id": "REQ-105",
+            "task_name": "Develop employee leave requests approval functionality",
+            "description": "Implement the functionality to approve employee leave requests.",
+            "required_roles": [
+                "Backend Developer"
+            ],
+            "priority": "Medium",
+            "source_sentence": "The system shall allow managers to approve or reject employee leave requests..",
+            "source_action": "approve",
+            "is_passive": false,
+            "status": "Pending Review",
+            "role_recommendation": {
+                "recommended_roles": [
+                    "Backend Developer"
+                ],
+                "recommendation_method": "default_fallback",
+                "explanation": "No matching role keywords found. Manual review recommended."
+            }
+        },
+        {
+            "task_id": "T002",
+            "requirement_id": "REQ-105",
+            "task_name": "Develop employee leave requests rejection functionality",
+            "description": "Implement the functionality to reject employee leave requests.",
+            "required_roles": [
+                "Backend Developer"
+            ],
+            "priority": "Medium",
+            "source_sentence": "The system shall allow managers to approve or reject employee leave requests..",
+            "source_action": "reject",
+            "is_passive": false,
+            "status": "Pending Review",
+            "role_recommendation": {
+                "recommended_roles": [
+                    "Backend Developer"
+                ],
+                "recommendation_method": "default_fallback",
+                "explanation": "No matching role keywords found. Manual review recommended."
+            }
+        }
+    ],
+    "subtasks": [
+        {
+            "task_id": "T001-S01",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-105",
+            "task_name": "Implement employee leave requests approval workflow",
+            "description": "Complete the activity: Implement employee leave requests approval workflow.",
+            "required_roles": [
+                "Backend Developer"
+            ],
+            "priority": "Medium",
+            "source_action": "approve",
+            "source_sentence": "The system shall allow managers to approve or reject employee leave requests..",
+            "identified_context": "general",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [],
+            "status": "Pending Review"
+        },
+        {
+            "task_id": "T001-S02",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-105",
+            "task_name": "Develop employee leave requests approval interface",
+            "description": "Complete the activity: Develop employee leave requests approval interface.",
+            "required_roles": [
+                "Frontend Developer"
+            ],
+            "priority": "Medium",
+            "source_action": "approve",
+            "source_sentence": "The system shall allow managers to approve or reject employee leave requests..",
+            "identified_context": "general",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [
+                "T001-S01"
+            ],
+            "status": "Pending Review"
+        },
+        {
+            "task_id": "T001-S03",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-105",
+            "task_name": "Test employee leave requests approval functionality",
+            "description": "Complete the activity: Test employee leave requests approval functionality.",
+            "required_roles": [
+                "QA Engineer"
+            ],
+            "priority": "Medium",
+            "source_action": "approve",
+            "source_sentence": "The system shall allow managers to approve or reject employee leave requests..",
+            "identified_context": "general",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [
+                "T001-S02"
+            ],
+            "status": "Pending Review"
+        },
+        {
+            "task_id": "T002-S01",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-105",
+            "task_name": "Implement employee leave requests rejection workflow",
+            "description": "Complete the activity: Implement employee leave requests rejection workflow.",
+            "required_roles": [
+                "Backend Developer"
+            ],
+            "priority": "Medium",
+            "source_action": "reject",
+            "source_sentence": "The system shall allow managers to approve or reject employee leave requests..",
+            "identified_context": "general",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [],
+            "status": "Pending Review"
+        },
+        {
+            "task_id": "T002-S02",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-105",
+            "task_name": "Develop employee leave requests rejection interface",
+            "description": "Complete the activity: Develop employee leave requests rejection interface.",
+            "required_roles": [
+                "Frontend Developer"
+            ],
+            "priority": "Medium",
+            "source_action": "reject",
+            "source_sentence": "The system shall allow managers to approve or reject employee leave requests..",
+            "identified_context": "general",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [
+                "T002-S01"
+            ],
+            "status": "Pending Review"
+        },
+        {
+            "task_id": "T002-S03",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-105",
+            "task_name": "Test employee leave requests rejection functionality",
+            "description": "Complete the activity: Test employee leave requests rejection functionality.",
+            "required_roles": [
+                "QA Engineer"
+            ],
+            "priority": "Medium",
+            "source_action": "reject",
+            "source_sentence": "The system shall allow managers to approve or reject employee leave requests..",
+            "identified_context": "general",
+            "subtask_type": "context_aware_generated",
+            "depends_on": [
+                "T002-S02"
+            ],
+            "status": "Pending Review"
+        }
+    ],
+    "parent_dependencies": [],
+    "parent_execution_plan": {
+        "success": true,
+        "validation": {
+            "is_valid": true,
+            "error": null,
+            "circular_dependencies": []
+        },
+        "updated_subtasks": [
+            {
+                "task_id": "T001",
+                "requirement_id": "REQ-105",
+                "task_name": "Develop employee leave requests approval functionality",
+                "description": "Implement the functionality to approve employee leave requests.",
+                "required_roles": [
+                    "Backend Developer"
+                ],
+                "priority": "Medium",
+                "source_sentence": "The system shall allow managers to approve or reject employee leave requests..",
+                "source_action": "approve",
+                "is_passive": false,
+                "status": "Pending Review",
+                "role_recommendation": {
+                    "recommended_roles": [
+                        "Backend Developer"
+                    ],
+                    "recommendation_method": "default_fallback",
+                    "explanation": "No matching role keywords found. Manual review recommended."
+                },
+                "depends_on": []
+            },
+            {
+                "task_id": "T002",
+                "requirement_id": "REQ-105",
+                "task_name": "Develop employee leave requests rejection functionality",
+                "description": "Implement the functionality to reject employee leave requests.",
+                "required_roles": [
+                    "Backend Developer"
+                ],
+                "priority": "Medium",
+                "source_sentence": "The system shall allow managers to approve or reject employee leave requests..",
+                "source_action": "reject",
+                "is_passive": false,
+                "status": "Pending Review",
+                "role_recommendation": {
+                    "recommended_roles": [
+                        "Backend Developer"
+                    ],
+                    "recommendation_method": "default_fallback",
+                    "explanation": "No matching role keywords found. Manual review recommended."
+                },
+                "depends_on": []
+            }
+        ],
+        "initial_ready_tasks": [
+            "T001",
+            "T002"
+        ],
+        "execution_order": [
+            "T001",
+            "T002"
+        ],
+        "sequential_dependencies": [],
+        "independent_task_pairs": [
+            {
+                "task_a": "T001",
+                "task_b": "T002"
+            }
+        ],
+        "execution_levels": {
+            "0": [
+                "T001",
+                "T002"
+            ]
+        },
+        "parallel_candidates": {
+            "0": [
+                "T001",
+                "T002"
+            ]
+        },
+        "execution_status": {
+            "ready_tasks": [
+                "T001",
+                "T002"
+            ],
+            "blocked_tasks": [],
+            "previously_ready_tasks": [
+                "T001",
+                "T002"
+            ],
+            "newly_ready_tasks": [],
+            "currently_ready_tasks": [
+                "T001",
+                "T002"
+            ]
+        }
+    },
+    "within_parent_dependencies": [
+        {
+            "predecessor": "T001-S01",
+            "successor": "T001-S02",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-105"
+        },
+        {
+            "predecessor": "T001-S02",
+            "successor": "T001-S03",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-105"
+        },
+        {
+            "predecessor": "T002-S01",
+            "successor": "T002-S02",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-105"
+        },
+        {
+            "predecessor": "T002-S02",
+            "successor": "T002-S03",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-105"
+        }
+    ],
+    "dependencies": [
+        {
+            "predecessor": "T001-S01",
+            "successor": "T001-S02",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-105"
+        },
+        {
+            "predecessor": "T001-S02",
+            "successor": "T001-S03",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T001",
+            "requirement_id": "REQ-105"
+        },
+        {
+            "predecessor": "T002-S01",
+            "successor": "T002-S02",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-105"
+        },
+        {
+            "predecessor": "T002-S02",
+            "successor": "T002-S03",
+            "dependency_type": "FS",
+            "confidence": 0.9,
+            "reason": "Dependency generated using context-aware subtask rules",
+            "parent_task_id": "T002",
+            "requirement_id": "REQ-105"
+        }
+    ],
+    "dependency_validation": {
+        "is_valid_dag": true,
+        "invalid_dependencies": [],
+        "circular_dependencies": []
+    }
+}

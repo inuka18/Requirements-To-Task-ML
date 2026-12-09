@@ -1,0 +1,6 @@
+﻿member_id,member_name,member_role,skills,experience_level,similar_tasks_completed,historical_completion_rate,current_workload_hours,daily_capacity_hours,available_hours_next_sprint,leave_hours_next_sprint,current_team_assignment_count,utilization_rate
+M001,Sample Backend Developer,Backend Developer,Python; FastAPI; REST API; MongoDB; SQL; Git,senior,18,0.94,12,8,36,4,2,0.5
+M002,Sample Full Stack Developer,Full Stack Developer,React; JavaScript; Python; FastAPI; REST API; MongoDB,mid,12,0.9,18,8,30,0,2,0.6
+M003,Sample Frontend Developer,Frontend Developer,React; JavaScript; HTML; CSS; Recharts; API Integration,mid,10,0.88,16,8,32,0,2,0.55
+M004,Sample QA Engineer,QA Engineer,Manual Testing; API Testing; Pytest; Test Cases; Bug Reporting,mid,14,0.92,10,8,38,0,1,0.4
+M005,Sample Business Analyst,Business Analyst,Requirements Analysis; User Stories; Acceptance Criteria; Documentation; UML,senior,16,0.95,14,8,34,0,2,0.48

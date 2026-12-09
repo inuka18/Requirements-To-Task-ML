@@ -1,0 +1,5 @@
+task_id,task_name,member_id,member_name,member_role,matched_skills,skill_match_score,assignment_score,allocated_effort_hours,assignment_status
+REQ-101-T001-S02,Validate input data for employee accounts,M004,Sample QA Engineer,QA Engineer,testing; test case; bug,0.75,90.0,16.34,ASSIGNED
+REQ-101-T002-S02,Implement the assignment operation for user roles,M001,Sample Backend Developer,Backend Developer,api,0.5,85.0,19.56,ASSIGNED
+REQ-101-T002-S04,Verify the assigned relationship for user roles,M004,Sample QA Engineer,QA Engineer,testing; test case; bug,0.75,90.0,16.34,ASSIGNED
+REQ-101-T001-S01,Implement creation logic for employee accounts,M002,Sample Full Stack Developer,Full Stack Developer,api,0.5,82.5,19.56,ASSIGNED

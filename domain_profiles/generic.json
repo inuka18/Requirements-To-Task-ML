@@ -60,6 +60,8 @@
       "rule_id": "BACKEND_IMPLEMENTATION",
       "keywords": ["implement", "creation", "create", "api", "business logic", "endpoint"],
       "roles": ["Backend Developer"],
+      "required_skills": ["api", "business logic"],
+      "recommended_experience_level": "mid",
       "priority": 80
     },
     {

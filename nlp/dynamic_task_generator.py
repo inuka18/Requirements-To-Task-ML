@@ -370,12 +370,13 @@ def recommend_domain_roles(action, context, target, profile):
 
 def match_acceptance_criteria(action, objects, criteria):
     """
-    Return descriptions of criteria related to the action or objects.
+    Match acceptance criteria using action priority.
 
-    Keeps the existing list-of-strings output for backward compatibility.
+    If action matches exist, use only those matches.
+    Otherwise, fall back to object matching.
+
+    Keeps the existing list-of-strings output.
     """
-
-    matched = []
 
     action_words = set(
         re.findall(r"[a-z]+", action.lower())
@@ -384,6 +385,9 @@ def match_acceptance_criteria(action, objects, criteria):
     object_words = set(
         re.findall(r"[a-z]+", format_object(objects).lower())
     )
+
+    action_matches = []
+    object_matches = []
 
     for criterion in criteria:
 
@@ -403,23 +407,23 @@ def match_acceptance_criteria(action, objects, criteria):
             re.findall(r"[a-z]+", criterion_text.lower())
         )
 
-        if (
-            action_words.intersection(criterion_words)
-            or object_words.intersection(criterion_words)
-        ):
-            matched.append(criterion_text)
+        if action_words.intersection(criterion_words):
+            action_matches.append(criterion_text)
 
-    return matched
+        elif object_words.intersection(criterion_words):
+            object_matches.append(criterion_text)
+
+    return action_matches if action_matches else object_matches
 
 
 def match_acceptance_criteria_records(action, objects, criteria):
     """
     Return matching acceptance-criteria records with their original IDs.
 
-    These are suggestions only, not confirmed traceability links.
-    """
+    These are suggestions only, not PM-confirmed traceability links.
 
-    matched = []
+    Action matching takes priority over object matching.
+    """
 
     action_words = set(
         re.findall(r"[a-z]+", action.lower())
@@ -428,6 +432,9 @@ def match_acceptance_criteria_records(action, objects, criteria):
     object_words = set(
         re.findall(r"[a-z]+", format_object(objects).lower())
     )
+
+    action_matches = []
+    object_matches = []
 
     for criterion in criteria:
 
@@ -447,17 +454,18 @@ def match_acceptance_criteria_records(action, objects, criteria):
             re.findall(r"[a-z]+", criterion_text.lower())
         )
 
-        if (
-            action_words.intersection(criterion_words)
-            or object_words.intersection(criterion_words)
-        ):
-            matched.append({
-                "criterion_id": criterion_id,
-                "description": criterion_text
-            })
+        record = {
+            "criterion_id": criterion_id,
+            "description": criterion_text
+        }
 
-    return matched
+        if action_words.intersection(criterion_words):
+            action_matches.append(record)
 
+        elif object_words.intersection(criterion_words):
+            object_matches.append(record)
+
+    return action_matches if action_matches else object_matches
 
 # ---------------------------------------------------------
 # 5. DYNAMIC SUBTASK GENERATION

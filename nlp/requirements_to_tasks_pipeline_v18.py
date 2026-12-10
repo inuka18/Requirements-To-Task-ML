@@ -85,41 +85,35 @@ def _normalise_criterion_ids(values, known_criterion_ids):
 
 def _attach_explicit_criterion_links(task, known_criterion_ids):
     """
-    Copy a task and attach V18's explicit criterion-link field.
+    Prepare explicit acceptance-criteria links for V18.
 
-    The generator's acceptance_criteria field is used only when
-    it contains criterion IDs or criterion dictionaries with IDs.
+    NLP suggestions remain separate from PM-confirmed links.
+    Only PM-confirmed links are used for coverage evaluation.
     """
     result = deepcopy(task)
 
-    existing_links = _normalise_criterion_ids(
-        _get_first(
-            result,
-            [
-                "acceptance_criteria_ids",
-                "criterion_ids",
-                "source_criteria_ids",
-                "linked_criterion_ids",
-            ],
-            [],
-        ),
+    # Keep NLP suggestions separate for PM review.
+    suggested_links = _normalise_criterion_ids(
+        result.get("suggested_acceptance_criteria_ids", []),
         known_criterion_ids,
     )
 
-    embedded_criteria = result.get("acceptance_criteria", [])
+    if suggested_links:
+        result["suggested_acceptance_criteria_ids"] = suggested_links
 
-    embedded_links = _normalise_criterion_ids(
-        embedded_criteria,
+    # Read links explicitly confirmed by the PM.
+    confirmed_links = _normalise_criterion_ids(
+        result.get("acceptance_criteria_ids", []),
         known_criterion_ids,
     )
 
-    combined = list(dict.fromkeys(existing_links + embedded_links))
-
-    if combined:
-        result["acceptance_criteria_ids"] = combined
+    # Do not treat NLP suggestions as confirmed links.
+    if confirmed_links:
+        result["acceptance_criteria_ids"] = confirmed_links
+    else:
+        result["acceptance_criteria_ids"] = []
 
     return result
-
 
 def _normalise_parent_task(task, known_criterion_ids):
     """Prepare a parent task for V18 without changing its original ID."""
